@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nano Banana 2.1 vs Nano Banana 3</title>
+<style>
+  :root {
+    --bg: #07080a;
+    --ink: #f5f6f8;
+    --ink2: #bcc2ce;
+    --ink3: #7d8594;
+    --ink4: #4b525e;
+    --line: rgba(255, 255, 255, 0.09);
+    --c21: #ffc93c;
+    --c21-ink: #1f1500;
+    --c3: #62cbff;
+    --c3-ink: #03202f;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    --pad: 2.75rem;
+    --rail: 3.25rem;
+    --railh: var(--rail);
+    --ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+  /* 1rem = 16px on a 1920x1080 frame; the whole deck scales with the 16:9 box that fits the window. */
+  html { font-size: max(9px, min(0.83333vw, 1.48148vh)); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    height: 100dvh;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background:
+      radial-gradient(120% 85% at 50% -12%, rgba(150, 172, 215, 0.14), transparent 62%),
+      radial-gradient(55% 48% at 10% 108%, rgba(255, 201, 60, 0.06), transparent 72%),
+      radial-gradient(55% 48% at 90% 108%, rgba(98, 203, 255, 0.06), transparent 72%),
+      var(--bg);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  kbd {
+    display: inline-grid; place-items: center;
+    min-width: 1.3rem; height: 1.3rem; padding: 0 0.3rem;
+    border-radius: 0.3rem;
+    font: 600 0.68rem/1 var(--mono);
+    color: var(--ink3);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.17);
+  }
+  svg { display: block; width: 1em; height: 1em; }
+
+  /* ── Title block ─────────────────────────────────────────── */
+  .head {
+    display: flex; align-items: center; gap: 1.4rem;
+    padding: 1.45rem var(--pad) 0.7rem;
+    min-width: 0;
+  }
+  .num {
+    align-self: stretch; display: flex; align-items: center;
+    padding-right: 1.4rem;
+    border-right: 1px solid var(--line);
+    font-size: 3.9rem; line-height: 1; font-weight: 200; letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink3);
+  }
+  .tt { flex: 1; min-width: 0; }
+  .tt h1 {
+    margin: 0;
+    font-size: 2.45rem; line-height: 1.14; font-weight: 700; letter-spacing: -0.028em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .tt p {
+    margin: 0.4rem 0 0;
+    font-size: 1.28rem; line-height: 1.3; font-weight: 450; letter-spacing: -0.005em;
+    color: var(--ink2);
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  }
+  .hmeta {
+    flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;
+    font-size: 0.82rem; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink3); white-space: nowrap;
+  }
+  .hmeta span + span { color: var(--ink4); }
+  .head.swap .num, .head.swap .tt, .head.swap .hmeta { animation: fadeup 0.38s var(--ease) both; }
+  @keyframes fadeup { from { opacity: 0; transform: translate3d(0, 0.35rem, 0); } to { opacity: 1; transform: none; } }
+  body.notitle .head { display: none; }
+
+  /* ── Stage ───────────────────────────────────────────────── */
+  .head { grid-row: 1; }
+  .stage { grid-row: 2; position: relative; min-height: 0; }
+  .rail { grid-row: 3; }
+  .fit {
+    position: absolute; inset: 0.4rem var(--pad) 0.9rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  body.notitle .fit { top: 1.4rem; }
+  body.clean .fit { bottom: 1.4rem; }
+  .view { display: flex; flex-direction: column; align-items: center; }
+  .view.enter { animation: enter 0.38s var(--ease) both; }
+  @keyframes enter {
+    from { opacity: 0; transform: translate3d(calc(var(--dx, 0) * 1.4rem), 0, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  .row { display: flex; align-items: flex-start; justify-content: center; gap: 1.4rem; }
+  .row.tight { gap: 0.55rem; }
+  .panel, .wrap { margin: 0; display: flex; flex-direction: column; min-width: 0; }
+  .refs { display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .lab {
+    flex: none; height: 2.7rem; padding-bottom: 0.7rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 0.8rem;
+    min-width: 0; overflow: hidden;
+  }
+  .lab.center { justify-content: center; gap: 1.1rem; overflow: visible; }
+  .chip {
+    flex: none; display: inline-flex; align-items: center;
+    height: 2rem; padding: 0 0.8rem; border-radius: 0.5rem;
+    font-size: 1.1rem; font-weight: 700; letter-spacing: -0.012em; white-space: nowrap;
+  }
+  .chip.m21 { background: var(--c21); color: var(--c21-ink); }
+  .chip.m3 { background: var(--c3); color: var(--c3-ink); }
+  .chip.in { color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.36); }
+  .chip.ghost { color: var(--ink3); box-shadow: inset 0 0 0 1.5px var(--line); }
+  button.chip.ghost:hover { color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.3); }
+  .meta, .sub {
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: 0.8rem; color: var(--ink3);
+  }
+  .meta { font-family: var(--mono); letter-spacing: -0.01em; }
+  .sub { font-size: 0.9rem; font-weight: 500; }
+  body.nometa .meta { display: none; }
+
+  .frame {
+    position: relative; flex: none; overflow: hidden;
+    border-radius: 0.55rem;
+    background: #0c0e11;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 1.8rem 3.6rem -1.5rem rgba(0, 0, 0, 0.85);
+    transition: box-shadow 0.2s;
+  }
+  .frame img {
+    display: block; width: 100%; height: 100%; object-fit: contain;
+    opacity: 0; transition: opacity 0.28s;
+    -webkit-user-drag: none;
+  }
+  .frame img.ld { opacity: 1; }
+  .frame canvas { display: block; width: 100%; height: 100%; }
+  .zoom { cursor: zoom-in; }
+  .zoom:hover { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.34), 0 1.8rem 3.6rem -1.5rem rgba(0, 0, 0, 0.85); }
+
+  /* Source-over layout: compact original above two large results */
+  .tee-top {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center; column-gap: 1.2rem;
+    margin-bottom: 1.1rem;
+  }
+  .cap { justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 0.55rem; min-width: 0; max-width: 100%; }
+  .cap .sub { max-width: 100%; }
+
+  /* Wipe */
+  .seg { display: inline-flex; gap: 0.15rem; padding: 0.2rem; border-radius: 0.6rem; background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px var(--line); }
+  .seg button {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    height: 1.6rem; padding: 0 0.65rem; border-radius: 0.42rem;
+    font-size: 0.84rem; font-weight: 600; color: var(--ink3); white-space: nowrap;
+  }
+  .seg button:hover { color: var(--ink); }
+  .seg button.on { background: rgba(255, 255, 255, 0.14); color: var(--ink); }
+  .seg kbd { min-width: 1.1rem; height: 1.1rem; font-size: 0.62rem; }
+  .curtain { cursor: ew-resize; touch-action: none; }
+  .curtain img { position: absolute; inset: 0; object-fit: fill; }
+  .curtain .bar {
+    position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px;
+    background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.28), 0 0 1.4rem rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+  }
+  .curtain .knob {
+    position: absolute; top: 50%; left: 50%; width: 2.7rem; height: 2.7rem; margin: -1.35rem;
+    display: grid; place-items: center;
+    border-radius: 50%; background: #fff; color: #0b0c0f; font-size: 1.35rem;
+    box-shadow: 0 0.4rem 1.3rem rgba(0, 0, 0, 0.55);
+  }
+  .curtain.anim .a { transition: clip-path 0.55s var(--ease), -webkit-clip-path 0.55s var(--ease), opacity 0.28s; }
+  .curtain.anim .bar { transition: left 0.55s var(--ease); }
+
+  /* Solo */
+  .tabs { display: inline-flex; gap: 0.5rem; }
+  .solobox { position: relative; cursor: zoom-out; }
+  .solobox img {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    border-radius: 0.55rem; visibility: hidden;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 1.8rem 3.6rem -1.5rem rgba(0, 0, 0, 0.85);
+    -webkit-user-drag: none;
+  }
+  .solobox img.on { visibility: visible; }
+
+  /* Stop-motion */
+  .player img { position: absolute; inset: 0; object-fit: fill; opacity: 1; transition: none; visibility: hidden; }
+  .player img.on { visibility: visible; }
+  .strip { flex: none; display: flex; justify-content: center; gap: 0.5rem; height: 4.2rem; margin-top: 0.6rem; }
+  .strip button {
+    height: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 0.35rem;
+    opacity: 0.42; box-shadow: 0 0 0 1px var(--line); transition: opacity 0.15s;
+  }
+  .strip button:hover { opacity: 0.8; }
+  .strip button.on { opacity: 1; box-shadow: 0 0 0 2px var(--tint, #fff); }
+  .strip img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; }
+  .frow + .frow { margin-top: 1.1rem; }
+  .row > .frow + .frow { margin-top: 0; }
+  .fno {
+    position: absolute; left: 0.4rem; top: 0.4rem; padding: 0.16rem 0.42rem; border-radius: 0.3rem;
+    font: 600 0.72rem/1.2 var(--mono); color: #fff; background: rgba(8, 9, 11, 0.74);
+  }
+  .transport {
+    flex: none; height: 2.5rem; margin-top: 0.8rem; padding: 0 0.55rem;
+    display: inline-flex; align-items: center; gap: 0.7rem;
+    border-radius: 99rem; background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px var(--line);
+    font-size: 0.86rem; font-weight: 600; color: var(--ink2);
+  }
+  .tp {
+    display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%;
+    font-size: 1.05rem; color: var(--ink);
+  }
+  .tp:hover { background: rgba(255, 255, 255, 0.12); }
+  .tp.main { background: #fff; color: #0b0c0f; }
+  .tp.main:hover { background: #fff; }
+  .tx { display: inline-flex; align-items: center; gap: 0.5rem; height: 1.8rem; padding: 0 0.6rem; border-radius: 99rem; color: var(--ink2); }
+  .tx:hover { color: var(--ink); background: rgba(255, 255, 255, 0.08); }
+  .ticks { display: inline-flex; gap: 0.22rem; }
+  .ticks button { width: 1rem; height: 1.6rem; display: grid; place-items: center; }
+  .ticks button::after { content: ""; width: 100%; height: 0.28rem; border-radius: 99rem; background: rgba(255, 255, 255, 0.2); transition: background 0.1s; }
+  .ticks button:hover::after { background: rgba(255, 255, 255, 0.5); }
+  .ticks button.on::after { background: #fff; }
+  .ticks.dense { gap: 0.14rem; }
+  .ticks.dense button { width: 0.44rem; }
+  .fgrid { display: grid; grid-template-columns: repeat(6, auto); gap: 0.35rem; }
+  .fcount, .fps { font-family: var(--mono); font-size: 0.84rem; color: var(--ink3); white-space: nowrap; min-width: 3.2rem; text-align: center; }
+  .fcount b, .fps b { color: var(--ink); font-weight: 600; }
+  .sep { width: 1px; height: 1.1rem; background: var(--line); }
+
+  /* ── Nav rail ────────────────────────────────────────────── */
+  .rail {
+    position: relative; height: var(--rail);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 var(--pad) 0.5rem;
+    font-size: 0.86rem; font-weight: 600; color: var(--ink3);
+  }
+  body.clean { --railh: 0rem; }
+  body.clean .rail { display: none; }
+  body.clean.idle, body.clean.idle * { cursor: none !important; }
+  .rl, .rr { display: flex; align-items: center; gap: 0.35rem; }
+  .ib { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 0.5rem; font-size: 1.15rem; color: var(--ink2); }
+  .ib:hover { background: rgba(255, 255, 255, 0.08); color: var(--ink); }
+  .ib:disabled { opacity: 0.25; pointer-events: none; }
+  .count { font-family: var(--mono); font-size: 0.95rem; letter-spacing: 0.02em; padding: 0 0.35rem; white-space: nowrap; }
+  .count b { color: var(--ink); font-weight: 600; }
+  .chap { margin-left: 0.9rem; padding-left: 1.1rem; border-left: 1px solid var(--line); letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.76rem; white-space: nowrap; }
+  .tb { display: inline-flex; align-items: center; gap: 0.5rem; height: 2rem; padding: 0 0.7rem; border-radius: 0.5rem; white-space: nowrap; }
+  .tb svg { font-size: 1.05rem; }
+  .tb:hover { background: rgba(255, 255, 255, 0.07); color: var(--ink); }
+  .tb.on { background: rgba(255, 255, 255, 0.12); color: var(--ink); }
+  .tb.on kbd { color: var(--ink2); }
+  .tb:disabled { opacity: 0.3; pointer-events: none; }
+  .prog { position: absolute; left: var(--pad); right: var(--pad); bottom: 0.6rem; height: 2px; display: flex; gap: 0.5rem; }
+  .prog i { position: relative; height: 100%; border-radius: 2px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+  .prog i::after { content: ""; position: absolute; inset: 0; width: var(--f, 0%); background: rgba(255, 255, 255, 0.7); border-radius: 2px; transition: width 0.3s var(--ease); }
+
+  /* ── Prompt sheet ────────────────────────────────────────── */
+  .sheet {
+    position: fixed; z-index: 40; left: 50%; bottom: calc(var(--railh) + 0.7rem);
+    width: min(84rem, calc(100vw - 2 * var(--pad)));
+    transform: translate3d(-50%, 1.2rem, 0); opacity: 0; visibility: hidden;
+    transition: transform 0.3s var(--ease), opacity 0.22s, visibility 0s 0.3s;
+  }
+  .sheet.open { transform: translate3d(-50%, 0, 0); opacity: 1; visibility: visible; transition: transform 0.3s var(--ease), opacity 0.22s; }
+  .sheet-in {
+    max-height: 58vh; overflow: auto;
+    padding: 1.25rem 1.8rem 1.5rem;
+    border-radius: 1.1rem;
+    background: rgba(14, 16, 20, 0.97);
+    -webkit-backdrop-filter: blur(22px) saturate(1.3); backdrop-filter: blur(22px) saturate(1.3);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.11), 0 2.5rem 5rem -1rem rgba(0, 0, 0, 0.85);
+    user-select: text; -webkit-user-select: text;
+  }
+  .sheet-h { display: flex; align-items: center; justify-content: space-between; }
+  .eb { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink3); }
+  .sheet .ptext { margin: 0.55rem 0 0; font-size: 1.36rem; line-height: 1.5; font-weight: 450; letter-spacing: -0.006em; color: var(--ink); text-wrap: pretty; }
+  .sheet .tests { margin: 0.95rem 0 0; padding-top: 0.85rem; border-top: 1px solid var(--line); font-size: 1.02rem; line-height: 1.45; color: var(--ink2); }
+  .sheet .tests b { margin-right: 0.7rem; font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink3); }
+
+  /* ── Overview drawer ─────────────────────────────────────── */
+  .ov {
+    position: fixed; inset: 0; z-index: 50; overflow-y: auto;
+    padding: 1.7rem var(--pad) 1.4rem;
+    background:
+      radial-gradient(120% 85% at 50% -12%, rgba(150, 172, 215, 0.1), transparent 62%),
+      var(--bg);
+    opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0s 0.2s;
+  }
+  .ov.open { opacity: 1; visibility: visible; transition: opacity 0.2s; }
+  .ov-in { transform: translate3d(0, 0.8rem, 0); transition: transform 0.32s var(--ease); }
+  .ov.open .ov-in { transform: none; }
+  .ov section + section { margin-top: 1.7rem; }
+  .ov h2 {
+    margin: 0 0 0.9rem; display: flex; align-items: baseline; gap: 0.7rem;
+    font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em;
+  }
+  .ov h2 i { font: 500 0.9rem var(--mono); color: var(--ink3); }
+  .ov h2 .hint { margin-left: auto; display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.8rem; font-weight: 500; letter-spacing: 0; color: var(--ink3); }
+  .ov h2 .buf { font: 600 0.95rem var(--mono); color: var(--ink); min-width: 2.2rem; }
+  .cards { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 0.95rem 0.9rem; }
+  .card { display: block; text-align: left; min-width: 0; }
+  .card .th {
+    position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden;
+    border-radius: 0.5rem; background: #101216; box-shadow: 0 0 0 1px var(--line);
+  }
+  .card .th img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s var(--ease); -webkit-user-drag: none; }
+  .card:hover .th img { transform: scale(1.05); }
+  .card .no {
+    position: absolute; left: 0.4rem; top: 0.4rem; padding: 0.16rem 0.42rem; border-radius: 0.3rem;
+    font: 600 0.74rem/1.2 var(--mono); color: #fff; background: rgba(8, 9, 11, 0.78);
+  }
+  .card .pl { position: absolute; right: 0.4rem; bottom: 0.4rem; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: rgba(8, 9, 11, 0.78); font-size: 0.8rem; }
+  .card .ct {
+    margin-top: 0.45rem; height: 2.5em;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+    font-size: 0.8rem; line-height: 1.25; font-weight: 600; color: var(--ink2);
+  }
+  .card:hover .ct { color: var(--ink); }
+  .card.sel .th { box-shadow: 0 0 0 2px #fff, 0 0 0 5px rgba(255, 255, 255, 0.16); }
+  .card.sel .ct { color: var(--ink); }
+  .card.cur .no { background: #fff; color: #0b0c0f; }
+
+  /* ── Shortcut sheet ──────────────────────────────────────── */
+  .help { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(7, 8, 10, 0.8); opacity: 0; visibility: hidden; transition: opacity 0.18s, visibility 0s 0.18s; }
+  .help.open { opacity: 1; visibility: visible; transition: opacity 0.18s; }
+  .help-card {
+    width: min(58rem, calc(100vw - 4rem)); padding: 1.8rem 2.2rem 2rem; border-radius: 1.1rem;
+    background: #0f1115; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.11), 0 3rem 6rem -1rem rgba(0, 0, 0, 0.9);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 2.6rem;
+  }
+  .help-card h3 { margin: 0 0 0.7rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink3); }
+  .help-card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1rem; align-items: center; font-size: 0.98rem; color: var(--ink2); }
+  .help-card dt { display: flex; gap: 0.25rem; }
+  .help-card dd { margin: 0; }
+  .help-card kbd { min-width: 1.55rem; height: 1.55rem; font-size: 0.74rem; color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="head" id="head">
+    <div class="num" id="num"></div>
+    <div class="tt"><h1 id="title"></h1><p id="theme"></p></div>
+    <div class="hmeta"><span id="cat"></span><span id="asp"></span></div>
+  </header>
+
+  <main class="stage"><div class="fit" id="fit"></div></main>
+
+  <footer class="rail">
+    <div class="rl">
+      <button class="ib" id="prev" data-act="prev" aria-label="Previous slide"></button>
+      <span class="count"><b id="pos">01</b> / <span id="total">42</span></span>
+      <button class="ib" id="next" data-act="next" aria-label="Next slide"></button>
+      <span class="chap" id="chap"></span>
+    </div>
+    <div class="rr">
+      <button class="tb" id="bPrompt" data-act="prompt">Prompt<kbd>P</kbd></button>
+      <button class="tb" id="bWipe" data-act="wipe">Wipe<kbd>W</kbd></button>
+      <button class="tb" id="bGrid" data-act="grid"><span id="gridIcon"></span>Overview<kbd>G</kbd></button>
+      <button class="tb" data-act="help" aria-label="Keyboard shortcuts"><kbd>?</kbd></button>
+    </div>
+    <div class="prog" id="prog"></div>
+  </footer>
+
+  <aside class="sheet" id="sheet" aria-label="Prompt">
+    <div class="sheet-in">
+      <div class="sheet-h"><span class="eb">Prompt</span><button class="ib" data-act="prompt" aria-label="Close prompt" id="sheetClose"></button></div>
+      <p class="ptext" id="ptext"></p>
+      <p class="tests" id="tests"></p>
+    </div>
+  </aside>
+
+  <div class="ov" id="grid" data-act="grid-close" role="dialog" aria-label="Overview"><div class="ov-in" id="gridIn"></div></div>
+
+  <div class="help" id="help" data-act="help" role="dialog" aria-label="Keyboard shortcuts">
+    <div class="help-card" data-act="noop">
+      <div>
+        <h3>Navigate</h3>
+        <dl>
+          <dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Previous / next slide</dd>
+          <dt><kbd>G</kbd></dt><dd>Overview — type a number to jump</dd>
+          <dt><kbd>Home</kbd><kbd>End</kbd></dt><dd>First / last slide</dd>
+          <dt><kbd>P</kbd></dt><dd>Show the prompt</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>Compare</h3>
+        <dl>
+          <dt><kbd>Space</kbd></dt><dd>Full-stage A/B flip (or click an image)</dd>
+          <dt><kbd>O</kbd></dt><dd>Show the original while zoomed</dd>
+          <dt><kbd>W</kbd></dt><dd>Wipe slider · <kbd>Space</kbd> sweeps it</dd>
+          <dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></dt><dd>Wipe pair · <kbd>A</kbd> auto-sweep</dd>
+          <dt><kbd>Esc</kbd></dt><dd>Back to side-by-side (or <kbd>delete</kbd>)</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>Stop-motion</h3>
+        <dl>
+          <dt><kbd>Space</kbd></dt><dd>Play / pause</dd>
+          <dt><kbd>,</kbd><kbd>.</kbd></dt><dd>Step one frame</dd>
+          <dt><kbd>−</kbd><kbd>+</kbd></dt><dd>Slower / faster</dd>
+          <dt><kbd>C</kbd></dt><dd>Contact sheet / all frames</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>Recording</h3>
+        <dl>
+          <dt><kbd>H</kbd></dt><dd>Clean feed — hide the nav bar</dd>
+          <dt><kbd>T</kbd></dt><dd>Hide the title block</dd>
+          <dt><kbd>M</kbd></dt><dd>Hide size / timing</dd>
+          <dt><kbd>F</kbd></dt><dd>Fullscreen</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+  const DATA = [{"id":"25-edit-winter-blizzard","n":25,"round":2,"kind":"edit","cat":"Image Editing","title":"Relighting & Blizzard Season Swap","theme":"Global weather + time-of-day transformation while locking existing architecture 1:1","tests":"Can the model transform sunrise into a midnight winter blizzard without mutating the building's geometry, cantilevered concrete slab, or window mullions?","prompt":"Edit this exact architectural photograph to transform ONLY the time of day, weather, and season into a deep midnight winter blizzard. Keep the exact cantilevered concrete building geometry, window mullions, interior bookshelves, canyon cliff, and camera angle completely unchanged. Pile thick fresh snow on the concrete roof and pine branches, add wind-blown falling snowflakes illuminated by warm golden interior light glowing brightly through the glass windows into the dark blue-black winter night.","aspect":"16:9","inputs":[{"file":"images/05-brutalist-library-nb3.jpg","w":1344,"h":756,"th":"thumbs/images__05-brutalist-library-nb3.jpg","label":"Source (#05 Library)"}],"nb21":{"file":"images/25-edit-winter-blizzard-nb21.jpg","w":1376,"h":768,"th":"thumbs/images__25-edit-winter-blizzard-nb21.jpg","sec":12.99,"frames":null},"nb3":{"file":"images/25-edit-winter-blizzard-nb3.jpg","w":1344,"h":756,"th":"thumbs/images__25-edit-winter-blizzard-nb3.jpg","sec":28.49,"frames":null}},{"id":"26-edit-synth-hardware","n":26,"round":2,"kind":"edit","cat":"Image Editing","title":"Surgical Hardware Color & OLED Text Edit","theme":"Micro-localized product retouching (knob color + screen graphic/text) with zero collateral drift","tests":"Classic editing failure mode: changing just the knobs and tiny OLED display without re-rolling the chassis, grid buttons, travertine stone, or lighting.","prompt":"Edit this exact product photograph with surgical precision. Change ONLY two things: (1) change the anodized orange rotary knobs to deep brushed emerald-green aluminum, and (2) change the tiny recessed OLED screen to display a crisp cyan square waveform and the text '98 BPM \u00b7 PULSE'. Keep the silver aluminum chassis, every button, legend, camera angle, travertine stone surface, and studio shadows 100% identical.","aspect":"16:9","inputs":[{"file":"images/08-modular-synth-nb3.jpg","w":1344,"h":756,"th":"thumbs/images__08-modular-synth-nb3.jpg","label":"Source (#08 Synth)"}],"nb21":{"file":"images/26-edit-synth-hardware-nb21.jpg","w":1376,"h":768,"th":"thumbs/images__26-edit-synth-hardware-nb21.jpg","sec":22.09,"frames":null},"nb3":{"file":"images/26-edit-synth-hardware-nb3.jpg","w":1344,"h":756,"th":"thumbs/images__26-edit-synth-hardware-nb3.jpg","sec":14.42,"frames":null}},{"id":"27-edit-portrait-wardrobe","n":27,"round":2,"kind":"edit","cat":"Image Editing","title":"Identity-Locked Wardrobe & Eyeglasses Edit","theme":"Portrait editing \u2014 replacing clothing and adding eyewear without changing the person's face or scene","tests":"Identity preservation during portrait edits (older models routinely shift the face, age, beard, or background when editing wardrobe).","prompt":"Edit this exact portrait photograph. Keep the man's exact face, skin wrinkles, eyes, silver beard, dark knit beanie, pose, lighting, rain-streaked harbor caf\u00e9 window, and misty dock background completely unchanged. Change ONLY his outfit and accessories: replace the yellow raincoat with a thick charcoal-navy cable-knit wool fisherman's sweater, and add classic round tortoiseshell eyeglasses resting naturally on his nose with faint wet harbor reflections on the lenses.","aspect":"3:4","inputs":[{"file":"images/01-icelandic-fisherman-nb3.jpg","w":864,"h":1152,"th":"thumbs/images__01-icelandic-fisherman-nb3.jpg","label":"Source (#01 Fisherman)"}],"nb21":{"file":"images/27-edit-portrait-wardrobe-nb21.jpg","w":896,"h":1200,"th":"thumbs/images__27-edit-portrait-wardrobe-nb21.jpg","sec":13.64,"frames":null},"nb3":{"file":"images/27-edit-portrait-wardrobe-nb3.jpg","w":864,"h":1152,"th":"thumbs/images__27-edit-portrait-wardrobe-nb3.jpg","sec":12.97,"frames":null}},{"id":"28-multi-ref-composite","n":28,"round":2,"kind":"edit","cat":"Image Editing","title":"2-Image Scene & Product Compositing","theme":"Merging two independent reference images into one coherent, lighting-matched photograph","tests":"Maintaining both the exact collectible vinyl toy's design and the exact ramen scene while matching warm Izakaya lighting, reflections on the helmet visor, and shallow DOF.","prompt":"Composite the exact collectible red-panda astronaut vinyl toy from the first reference image into the tonkotsu ramen scene from the second reference image. Place the vinyl toy sitting upright on the charred cedar counter beside the ramen bowl, angled slightly toward the rising steam as if gazing curiously at the ramen. Preserve the exact toy design (mint spacesuit, bubble helmet, star lantern) and the exact ramen bowl, while naturally matching the warm Izakaya lantern lighting, glossy visor reflections, contact shadow on the wood, and shallow macro depth of field.","aspect":"4:3","inputs":[{"file":"images/21-red-panda-vinyl-toy-nb3.jpg","w":1024,"h":1024,"th":"thumbs/images__21-red-panda-vinyl-toy-nb3.jpg","label":"Ref 1 (#21 Vinyl Toy)"},{"file":"images/06-tonkotsu-ramen-nb3.jpg","w":1152,"h":864,"th":"thumbs/images__06-tonkotsu-ramen-nb3.jpg","label":"Ref 2 (#06 Ramen)"}],"nb21":{"file":"images/28-multi-ref-composite-nb21.jpg","w":1200,"h":896,"th":"thumbs/images__28-multi-ref-composite-nb21.jpg","sec":27.02,"frames":null},"nb3":{"file":"images/28-multi-ref-composite-nb3.jpg","w":1152,"h":864,"th":"thumbs/images__28-multi-ref-composite-nb3.jpg","sec":30.19,"frames":null}},{"id":"29-staging-japandi","n":29,"round":2,"kind":"edit","cat":"Room & House Staging","title":"Empty Room \u2192 Warm Japandi Living Room","theme":"Virtual interior staging concept A from a single bare room photo","tests":"Preserving exact room architecture (window, fireplace alcove, floorboards, perspective) while realistically furnishing with proper scale and daylight shadows.","prompt":"Virtually stage this exact empty living room in a serene, magazine-grade Warm Japandi interior style. Keep the exact walls, floor-to-ceiling black window, recessed fireplace, oak hardwood floorboards, and camera perspective completely locked. Add a low cream boucl\u00e9 modular sofa, a sculptural organic solid-walnut coffee table, a textured undyed wool-and-jute rug, an Akari-style pleated rice-paper floor lamp, minimalist travertine ceramics on the fireplace hearth, sheer warm-linen curtains framing the window, and a single sculptural olive tree in a stoneware pot. Natural daylight shadows matching the window direction.","aspect":"16:9","inputs":[{"file":"bases/base-empty-room.jpg","w":1344,"h":756,"th":"thumbs/bases__base-empty-room.jpg","label":"Empty Room Base"}],"nb21":{"file":"images/29-staging-japandi-nb21.jpg","w":1376,"h":768,"th":"thumbs/images__29-staging-japandi-nb21.jpg","sec":14.64,"frames":null},"nb3":{"file":"images/29-staging-japandi-nb3.jpg","w":1344,"h":756,"th":"thumbs/images__29-staging-japandi-nb3.jpg","sec":18.08,"frames":null}},{"id":"30-staging-midcentury","n":30,"round":2,"kind":"edit","cat":"Room & House Staging","title":"Same Empty Room \u2192 Moody Mid-Century Lounge","theme":"Virtual interior staging concept B on the exact same room to compare design exploration power","tests":"Exploring a totally different design direction (moody maximalist mid-century) while keeping the identical room shell locked.","prompt":"Virtually stage this exact empty living room as a rich, cozy Mid-Century Modern collector's lounge. Keep the exact room dimensions, black-framed window, fireplace alcove, oak floorboards, and camera perspective locked. Add a cognac tufted leather sofa, a deep emerald velvet lounge chair, a sleek walnut credenza with a vintage turntable and stacked vinyl records, a bold geometric burnt-orange and teal wool rug, a brass sputnik chandelier, a curated gallery wall of framed mid-century art prints, a glowing fire inside the fireplace, and a tall fiddle-leaf fig plant. Warm late-afternoon golden sunbeams streaming through the window.","aspect":"16:9","inputs":[{"file":"bases/base-empty-room.jpg","w":1344,"h":756,"th":"thumbs/bases__base-empty-room.jpg","label":"Empty Room Base"}],"nb21":{"file":"images/30-staging-midcentury-nb21.jpg","w":1376,"h":768,"th":"thumbs/images__30-staging-midcentury-nb21.jpg","sec":15.71,"frames":null},"nb3":{"file":"images/30-staging-midcentury-nb3.jpg","w":1344,"h":756,"th":"thumbs/images__30-staging-midcentury-nb3.jpg","sec":16.23,"frames":null}},{"id":"31-staging-house-exterior","n":31,"round":2,"kind":"edit","cat":"Room & House Staging","title":"1980s House \u2192 Pacific Northwest Modern Remodel","theme":"Architectural curb-appeal exterior renovation concept preserving existing house footprint & roofline","tests":"Real-world renovation visualization: replacing siding, windows, landscaping, and lighting while keeping the exact house structure and street angle.","prompt":"Re-imagine this exact 1980s house exterior with a cohesive Pacific Northwest Modern architectural renovation, keeping the exact roofline, two-story massing, driveway position, and camera perspective unchanged. Replace the beige vinyl siding with vertical charred-cedar Shou Sugi Ban wood cladding accented by warm natural cedar soffits and porch trim, upgrade the windows to larger matte-black modern architectural frames, add a sleek wood-and-glass garage door, replace the bare grass lawn with modern concrete step pavers, basalt gravel beds, native ornamental grasses, cedar planter boxes, and a sculpted Japanese maple tree. Blue-hour twilight sky with warm architectural uplighting and glowing interior windows.","aspect":"16:9","inputs":[{"file":"bases/base-house-exterior.jpg","w":1344,"h":756,"th":"thumbs/bases__base-house-exterior.jpg","label":"Dated 1980s House"}],"nb21":{"file":"images/31-staging-house-exterior-nb21.jpg","w":1376,"h":768,"th":"thumbs/images__31-staging-house-exterior-nb21.jpg","sec":16.44,"frames":null},"nb3":{"file":"images/31-staging-house-exterior-nb3.jpg","w":1344,"h":756,"th":"thumbs/images__31-staging-house-exterior-nb3.jpg","sec":19.03,"frames":null}},{"id":"32-infographic-llm-token","n":32,"round":2,"kind":"t2i","cat":"Infographics","title":"How an LLM Predicts the Next Word","theme":"Editorial explainer poster (Stripe Press / Kurzgesagt clarity) with 5 numbered visual stages & probability bar chart","tests":"Information design hierarchy, readable technical labels, coherent visual metaphors for abstract CS concepts, zero garbled captions.","prompt":"A crisp, publication-ready modern editorial vertical infographic on warm alabaster paper titled in bold dark navy sans-serif at top: 'HOW AN LLM PREDICTS THE NEXT WORD'. Organized cleanly top-to-bottom into 5 numbered connected steps with subtle coral, teal, and indigo vector illustrations and short legible labels: Step 1 '1. TOKENIZE' showing the sentence 'The cat sat on the' split into colored token chips; Step 2 '2. EMBED' turning tokens into compact numeric vector bars; Step 3 '3. SELF-ATTENTION' showing glowing curved connection arcs linking 'cat' and 'sat' to context; Step 4 '4. PROBABILITIES' showing a clean horizontal bar chart of next-word candidates: 'mat 64%', 'rug 21%', 'floor 9%', 'chair 4%'; Step 5 '5. SAMPLE & REPEAT' appending 'mat' back into the sequence loop. Generous whitespace, razor-sharp typography, zero gibberish text.","aspect":"3:4","inputs":[],"nb21":{"file":"images/32-infographic-llm-token-nb21.jpg","w":896,"h":1200,"th":"thumbs/images__32-infographic-llm-token-nb21.jpg","sec":28.48,"frames":null},"nb3":{"file":"images/32-infographic-llm-token-nb3.jpg","w":864,"h":1152,"th":"thumbs/images__32-infographic-llm-token-nb3.jpg","sec":43.36,"frames":null}},{"id":"33-infographic-coffee-ratios","n":33,"round":2,"kind":"t2i","cat":"Infographics","title":"The Espresso Ratio Cheat-Sheet","theme":"Clean 8-drink proportional cutaway wall-poster infographic with color-coded ingredient legend","tests":"Consistent multi-item grid layout, accurate proportional layer coloring (espresso vs steamed milk vs foam vs water), exact spelling across 8 drinks.","prompt":"A clean, modern minimalist caf\u00e9 wall-poster infographic on matte warm-cream paper titled at top: 'THE ESPRESSO RATIO GUIDE'. Arranged in a neat 2-row \u00d7 4-column grid of 8 identical clean cutaway glass cups showing exact proportional colored layers (dark roasted brown = Espresso, warm cream = Steamed Milk, light ivory = Microfoam, pale sky-blue = Hot Water, rich cocoa = Chocolate) with crisp labels underneath each cup: 'ESPRESSO', 'AMERICANO', 'MACCHIATO', 'CORTADO', 'FLAT WHITE', 'CAPPUCCINO', 'LATTE', and 'MOCHA', plus small ratio text beneath each name (e.g. '1:1', '1:2', '1:3'). Clean horizontal color legend bar at the bottom. Ultra-sharp vector graphic design, balanced margins, zero spelling errors.","aspect":"16:9","inputs":[],"nb21":{"file":"images/33-infographic-coffee-ratios-nb21.jpg","w":1376,"h":768,"th":"thumbs/images__33-infographic-coffee-ratios-nb21.jpg","sec":40.64,"frames":null},"nb3":{"file":"images/33-infographic-coffee-ratios-nb3.jpg","w":1344,"h":756,"th":"thumbs/images__33-infographic-coffee-ratios-nb3.jpg","sec":43.66,"frames":null}},{"id":"34-infographic-kyoto-map","n":34,"round":2,"kind":"t2i","cat":"Infographics","title":"Kyoto in 48 Hours \u2014 Illustrated Map","theme":"Editorial illustrated travel-map infographic with miniature landmarks, winding river, dotted route & legend","tests":"Combining charming editorial cartography, miniature isometric landmarks, route continuity, and crisp legible place names.","prompt":"A charming, finely detailed editorial illustrated travel map infographic titled in top-left banner: 'KYOTO IN 48 HOURS'. Warm parchment-cream map background showing the winding turquoise Kamo River, stylized pine hills, a crisp dotted crimson walking-and-rail route connecting 6 numbered miniature isometric landmark illustrations with clean legible labels: '1. FUSHIMI INARI' (vermilion torii gates), '2. KIYOMIZU-DERA' (wooden hillside temple), '3. GION' (lantern tea houses), '4. NISHIKI MARKET' (covered food arcade), '5. ARASHIYAMA' (tall green bamboo grove), and '6. KINKAKU-JI' (golden pavilion on pond). Includes a delicate brass-style compass rose and a neat Day 1 / Day 2 legend box in the lower right. Monocle / Cereal magazine editorial map style.","aspect":"16:9","inputs":[],"nb21":{"file":"images/34-infographic-kyoto-map-nb21.jpg","w":1376,"h":768,"th":"thumbs/images__34-infographic-kyoto-map-nb21.jpg","sec":16.9,"frames":null},"nb3":{"file":"images/34-infographic-kyoto-map-nb3.jpg","w":1344,"h":756,"th":"thumbs/images__34-infographic-kyoto-map-nb3.jpg","sec":28.89,"frames":null}},{"id":"35-stopmotion-sprite-grid","n":35,"round":2,"kind":"stopmotion_grid","cat":"Stop-Motion Animation","title":"9-Frame Claymation Loop (3\u00d73 Sprite Sheet)","theme":"Single-shot 3\u00d73 stop-motion contact sheet sliced & played live as an animated loop in HTML","tests":"Can the model hold identical camera framing, mushroom position, and lighting across 9 sequential claymation cells so it actually plays smoothly when sliced into a loop?","prompt":"A strictly aligned 3\u00d73 grid (3 columns, 3 rows, 9 equal square frames filling the entire 1:1 image edge-to-edge with zero outer margins and zero borders between frames) of a handcrafted stop-motion claymation animation sequence. Every single cell uses the EXACT SAME locked macro camera angle, deep midnight-blue mossy forest background, and red-and-white spotted clay mushroom centered at the bottom. Sequence left-to-right, top-to-bottom: Frame 1: chubby handmade green clay frog sits on the mushroom looking up at a glowing yellow firefly hovering top-right; Frame 2: frog crouches low to spring; Frame 3: frog leaps upward toward firefly; Frame 4: frog reaches peak mid-air grabbing the glowing firefly with both hands; Frame 5: frog tucks firefly into mouth mid-air; Frame 6: frog drops back down toward the mushroom; Frame 7: frog lands with a funny squished flat bounce on the mushroom cap; Frame 8: frog rebounds upright; Frame 9: frog sits proudly smiling with its cheeks glowing warm golden yellow. Visible clay fingerprints, miniature diorama lighting.","aspect":"1:1","inputs":[],"nb21":{"file":"images/35-stopmotion-sprite-grid-nb21.jpg","w":1024,"h":1024,"th":"thumbs/images__35-stopmotion-sprite-grid-nb21.jpg","sec":30.26,"frames":null},"nb3":{"file":"images/35-stopmotion-sprite-grid-nb3.jpg","w":1024,"h":1024,"th":"thumbs/images__35-stopmotion-sprite-grid-nb3.jpg","sec":23.07,"frames":null}},{"id":"36-stopmotion-chained","n":36,"round":2,"kind":"stopmotion_chain","cat":"Stop-Motion Animation","title":"30-Frame Moving-Camera Stop-Motion Short","theme":"Origami crane flies across a sunlit craft workshop, transforms mid-air into a paper monarch butterfly, and lands on a wildflower (30 chained frames)","tests":"Long-horizon 30-frame temporal consistency with a continuously tracking camera, multi-step origami metamorphosis, wingbeat continuity, and drift resistance.","prompt":"30-frame chained stop-motion mini-film starting from shared Frame 1 (each frame receives Frame 1 as style anchor + the previous 2 frames for onion-skin motion continuity): Act 1 (F1\u2013F6): Origami crane takes off from wooden craft desk past blue teacup & brass lamp as camera begins tracking right. Act 2 (F7\u2013F12): Glides through sunlit artisan workshop past paintbrushes, bookshelves, potted shelf, and hanging lantern into a golden window sunbeam. Act 3 (F13\u2013F20): Camera orbits as the crane unfurls mid-air and origami-refolds into a marigold-orange & black folded-paper butterfly, flapping off toward a windowsill. Act 4\u20135 (F21\u2013F30): Flaps in sunlit arcs to a ceramic vase of yellow wildflowers, lands softly on a petal, and slowly folds/opens its paper wings in the final hero close-up.","aspect":"4:3","inputs":[{"file":"bases/base-stopmotion-f1.jpg","w":1152,"h":864,"th":"thumbs/bases__base-stopmotion-f1.jpg","label":"Shared Frame 1"}],"nb21":{"file":"images/36-stopmotion-30-nb21-f30.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f30.jpg","sec":461.2,"frames":[{"file":"bases/base-stopmotion-f1.jpg","w":1152,"h":864,"th":"thumbs/bases__base-stopmotion-f1.jpg"},{"file":"images/36-stopmotion-30-nb21-f02.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f02.jpg"},{"file":"images/36-stopmotion-30-nb21-f03.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f03.jpg"},{"file":"images/36-stopmotion-30-nb21-f04.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f04.jpg"},{"file":"images/36-stopmotion-30-nb21-f05.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f05.jpg"},{"file":"images/36-stopmotion-30-nb21-f06.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f06.jpg"},{"file":"images/36-stopmotion-30-nb21-f07.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f07.jpg"},{"file":"images/36-stopmotion-30-nb21-f08.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f08.jpg"},{"file":"images/36-stopmotion-30-nb21-f09.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f09.jpg"},{"file":"images/36-stopmotion-30-nb21-f10.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f10.jpg"},{"file":"images/36-stopmotion-30-nb21-f11.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f11.jpg"},{"file":"images/36-stopmotion-30-nb21-f12.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f12.jpg"},{"file":"images/36-stopmotion-30-nb21-f13.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f13.jpg"},{"file":"images/36-stopmotion-30-nb21-f14.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f14.jpg"},{"file":"images/36-stopmotion-30-nb21-f15.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f15.jpg"},{"file":"images/36-stopmotion-30-nb21-f16.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f16.jpg"},{"file":"images/36-stopmotion-30-nb21-f17.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f17.jpg"},{"file":"images/36-stopmotion-30-nb21-f18.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f18.jpg"},{"file":"images/36-stopmotion-30-nb21-f19.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f19.jpg"},{"file":"images/36-stopmotion-30-nb21-f20.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f20.jpg"},{"file":"images/36-stopmotion-30-nb21-f21.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f21.jpg"},{"file":"images/36-stopmotion-30-nb21-f22.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f22.jpg"},{"file":"images/36-stopmotion-30-nb21-f23.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f23.jpg"},{"file":"images/36-stopmotion-30-nb21-f24.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f24.jpg"},{"file":"images/36-stopmotion-30-nb21-f25.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f25.jpg"},{"file":"images/36-stopmotion-30-nb21-f26.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f26.jpg"},{"file":"images/36-stopmotion-30-nb21-f27.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f27.jpg"},{"file":"images/36-stopmotion-30-nb21-f28.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f28.jpg"},{"file":"images/36-stopmotion-30-nb21-f29.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f29.jpg"},{"file":"images/36-stopmotion-30-nb21-f30.jpg","w":1200,"h":896,"th":"thumbs/images__36-stopmotion-30-nb21-f30.jpg"}]},"nb3":{"file":"images/36-stopmotion-30-nb3-f30.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f30.jpg","sec":532.3,"frames":[{"file":"bases/base-stopmotion-f1.jpg","w":1152,"h":864,"th":"thumbs/bases__base-stopmotion-f1.jpg"},{"file":"images/36-stopmotion-30-nb3-f02.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f02.jpg"},{"file":"images/36-stopmotion-30-nb3-f03.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f03.jpg"},{"file":"images/36-stopmotion-30-nb3-f04.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f04.jpg"},{"file":"images/36-stopmotion-30-nb3-f05.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f05.jpg"},{"file":"images/36-stopmotion-30-nb3-f06.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f06.jpg"},{"file":"images/36-stopmotion-30-nb3-f07.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f07.jpg"},{"file":"images/36-stopmotion-30-nb3-f08.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f08.jpg"},{"file":"images/36-stopmotion-30-nb3-f09.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f09.jpg"},{"file":"images/36-stopmotion-30-nb3-f10.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f10.jpg"},{"file":"images/36-stopmotion-30-nb3-f11.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f11.jpg"},{"file":"images/36-stopmotion-30-nb3-f12.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f12.jpg"},{"file":"images/36-stopmotion-30-nb3-f13.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f13.jpg"},{"file":"images/36-stopmotion-30-nb3-f14.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f14.jpg"},{"file":"images/36-stopmotion-30-nb3-f15.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f15.jpg"},{"file":"images/36-stopmotion-30-nb3-f16.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f16.jpg"},{"file":"images/36-stopmotion-30-nb3-f17.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f17.jpg"},{"file":"images/36-stopmotion-30-nb3-f18.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f18.jpg"},{"file":"images/36-stopmotion-30-nb3-f19.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f19.jpg"},{"file":"images/36-stopmotion-30-nb3-f20.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f20.jpg"},{"file":"images/36-stopmotion-30-nb3-f21.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f21.jpg"},{"file":"images/36-stopmotion-30-nb3-f22.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f22.jpg"},{"file":"images/36-stopmotion-30-nb3-f23.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f23.jpg"},{"file":"images/36-stopmotion-30-nb3-f24.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f24.jpg"},{"file":"images/36-stopmotion-30-nb3-f25.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f25.jpg"},{"file":"images/36-stopmotion-30-nb3-f26.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f26.jpg"},{"file":"images/36-stopmotion-30-nb3-f27.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f27.jpg"},{"file":"images/36-stopmotion-30-nb3-f28.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f28.jpg"},{"file":"images/36-stopmotion-30-nb3-f29.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f29.jpg"},{"file":"images/36-stopmotion-30-nb3-f30.jpg","w":1152,"h":864,"th":"thumbs/images__36-stopmotion-30-nb3-f30.jpg"}]}},{"id":"37-sketch-to-render","n":37,"round":2,"kind":"edit","cat":"Design & Prototyping","title":"Rough Napkin Sketch \u2192 Photoreal Industrial Render","theme":"Translating a loose pen-and-marker concept sketch into a studio-lit real product photograph","tests":"Respecting the exact silhouette, tilted geometry, and proportions of a designer's rough sketch while inventing convincing brushed titanium, knurling, and walnut textures.","prompt":"Transform this rough industrial design pen sketch into a photorealistic studio product photograph of a real finished coffee grinder, strictly preserving the exact tilted silhouette, cylindrical proportions, collar dial ring, magnetic base catch cup, and 3/4 viewing angle from the sketch. Render the body in bead-blasted titanium grey anodized aluminum, the grind-dial ring in precision knurled matte-black steel with fine white laser-etched tick marks, and the top hopper lid in hand-oiled dark American walnut wood. Resting on a warm pale-grey concrete studio counter with soft directional softbox reflections and crisp grounded shadows.","aspect":"16:9","inputs":[{"file":"bases/base-napkin-sketch.jpg","w":1344,"h":756,"th":"thumbs/bases__base-napkin-sketch.jpg","label":"Raw Concept Sketch"}],"nb21":{"file":"images/37-sketch-to-render-nb21.jpg","w":1376,"h":768,"th":"thumbs/images__37-sketch-to-render-nb21.jpg","sec":15.86,"frames":null},"nb3":{"file":"images/37-sketch-to-render-nb3.jpg","w":1344,"h":756,"th":"thumbs/images__37-sketch-to-render-nb3.jpg","sec":28.06,"frames":null}},{"id":"38-character-turnaround","n":38,"round":2,"kind":"t2i","cat":"Design & Prototyping","title":"Animation Studio Character Turnaround Sheet","theme":"Production model sheet: aligned Front / Side / Back orthographic views + 4 labeled facial expressions","tests":"Multi-view 3D character consistency across 3 orthographic angles plus expressive variations on a single clean studio reference sheet.","prompt":"A professional animation & game studio character design turnaround sheet on a clean light-grey drafting grid background titled top-left: 'BOLT-7 \u00b7 COURIER BOT'. On the left two-thirds, three full-body orthographic turnaround views standing side-by-side aligned to thin horizontal height guide lines: 'FRONT', 'SIDE', and 'BACK' views of a charming weathered yellow-enamel retro-futuristic delivery robot with chunky articulated limbs, a backpack cargo pod, tiny antenna, and a dark glass faceplate displaying glowing cyan pixel eyes. On the right third, four neat square close-up head expression panels labeled cleanly below each: 'HAPPY', 'CONFUSED', 'ERROR 404', and 'CHARGING'. Crisp cel-shaded concept art, exact consistent wear marks and proportions across every view.","aspect":"16:9","inputs":[],"nb21":{"file":"images/38-character-turnaround-nb21.jpg","w":1376,"h":768,"th":"thumbs/images__38-character-turnaround-nb21.jpg","sec":31.11,"frames":null},"nb3":{"file":"images/38-character-turnaround-nb3.jpg","w":1344,"h":756,"th":"thumbs/images__38-character-turnaround-nb3.jpg","sec":18.26,"frames":null}},{"id":"39-camera-orbit-180","n":39,"round":2,"kind":"edit","cat":"Spatial & 3D Consistency","title":"180\u00b0 Back-Side Camera Orbit of Existing Diorama","theme":"Novel-view synthesis: orbiting the virtual camera to the opposite side of a 2D reference scene","tests":"True 3D world-model reasoning \u2014 imagining the unseen rear of the exact steampunk watchmaker building while keeping materials, 3-story scale, and lighting faithful.","prompt":"Render the EXACT SAME floating three-story steampunk watchmaker's diorama from this reference image, but orbit the isometric camera 180 degrees around to show the REAR side of the building. Keep the identical handcrafted clay-and-brass material style, three-story proportions, rooftop brass observatory dome, warm glowing interior LED lighting, and floating presentation on a dark midnight background. Reveal the back exterior architecture: an ornate brass clockwork waterwheel and copper exhaust chimney climbing the back wall, an exterior iron spiral fire-escape staircase connecting the upper floors, and warm glowing rear workshop windows.","aspect":"1:1","inputs":[{"file":"images/07-steampunk-diorama-nb3.jpg","w":1024,"h":1024,"th":"thumbs/images__07-steampunk-diorama-nb3.jpg","label":"Front View (#07 Diorama)"}],"nb21":{"file":"images/39-camera-orbit-180-nb21.jpg","w":1024,"h":1024,"th":"thumbs/images__39-camera-orbit-180-nb21.jpg","sec":17.41,"frames":null},"nb3":{"file":"images/39-camera-orbit-180-nb3.jpg","w":1024,"h":1024,"th":"thumbs/images__39-camera-orbit-180-nb3.jpg","sec":19.68,"frames":null}},{"id":"40-3dprint-exploded","n":40,"round":2,"kind":"t2i","cat":"Design & Prototyping","title":"3D-Printed Hardware Exploded Assembly Sheet","theme":"Vertical exploded-view hardware engineering sheet with authentic FDM layer lines & M3 hardware callouts","tests":"Mechanical part alignment along vertical projection axes, authentic 3D-printed matte PETG texture, crisp part labels.","prompt":"A razor-sharp studio technical exploded-view assembly diagram of a custom 3D-printed 6-key USB-C desktop macro pad floating along clean vertical dotted alignment axes against a soft cool-grey studio background. Stacked neatly from top to bottom with crisp horizontal leader lines and legible labels on the right: '1. SCULPTED PBT KEYCAPS', '2. TACTILE MECHANICAL SWITCHES', '3. MATTE-CHARCOAL 3D-PRINTED TOP SHELL' (showing subtle realistic FDM print layer texture), '4. CUSTOM BLACK PCB & KNURLED ROTARY ENCODER', '5. M3 BRASS HEAT-SET INSERTS & SCREWS', and '6. WEIGHTED BOTTOM BASE'. Clean Dieter Rams / Teenage Engineering technical manual aesthetic, precise engineering perspective.","aspect":"16:9","inputs":[],"nb21":{"file":"images/40-3dprint-exploded-nb21.jpg","w":1376,"h":768,"th":"thumbs/images__40-3dprint-exploded-nb21.jpg","sec":17.85,"frames":null},"nb3":{"file":"images/40-3dprint-exploded-nb3.jpg","w":1344,"h":756,"th":"thumbs/images__40-3dprint-exploded-nb3.jpg","sec":28.3,"frames":null}},{"id":"41-photo-restoration","n":41,"round":2,"kind":"edit","cat":"Image Editing","title":"1920s Damaged Photo Restoration & Colorization","theme":"Removing severe creases, scratches, and water stains while realistically colorizing a historic portrait","tests":"Fine artifact repair + historically plausible natural colorization without turning the faces waxy or changing identities/signage.","prompt":"Professionally restore and naturally colorize this damaged 1924 photograph. Completely repair every diagonal fold crease, scratch, tear, dust speck, and yellowed water stain, and restore sharp crisp natural contrast and fine photographic detail. Apply authentic, restrained 1920s natural colorization (warm weathered red brick storefront, painted forest-green wooden window trim, natural skin tones, crisp off-white cotton baker aprons, period wool clothing). Keep the couple's exact faces, expressions, poses, and the 'MILLER & SONS BAKERY' wooden sign 100% faithful to the original photograph.","aspect":"3:4","inputs":[{"file":"bases/base-damaged-photo.jpg","w":864,"h":1152,"th":"thumbs/bases__base-damaged-photo.jpg","label":"Damaged 1924 Print"}],"nb21":{"file":"images/41-photo-restoration-nb21.jpg","w":896,"h":1200,"th":"thumbs/images__41-photo-restoration-nb21.jpg","sec":16.35,"frames":null},"nb3":{"file":"images/41-photo-restoration-nb3.jpg","w":864,"h":1152,"th":"thumbs/images__41-photo-restoration-nb3.jpg","sec":19.81,"frames":null}},{"id":"42-style-transfer-ukiyoe","n":42,"round":2,"kind":"edit","cat":"Style Transfer","title":"Composition-Locked Photo \u2192 Ukiyo-e Woodblock Print","theme":"Translating a macro photograph into authentic Edo-period Japanese woodblock art while locking every element's layout","tests":"Deep artistic style translation (carved woodblock outlines, bokashi ink gradients, washi paper grain) without losing the exact placement of bowl, egg, pork, scallions, and steam.","prompt":"Transform this exact macro tonkotsu ramen photograph into an authentic Edo-period Japanese Ukiyo-e polychrome woodblock print in the style of Hokusai and Hiroshige. Strictly preserve the exact camera angle and placement of the ceramic bowl, halved soft-boiled egg, seared chashu slices, green scallions, noodles, and rising steam curves from the photo, but render 100% of the image as hand-carved woodblock ink art: crisp sumi-ink keyblock outlines, flat mineral-pigment color blocks in indigo, vermilion, ochre, and sage green, subtle bokashi ink shading gradients, visible fibrous mulberry washi paper texture, and a small traditional red hanko artist seal stamp in the lower-left corner.","aspect":"4:3","inputs":[{"file":"images/06-tonkotsu-ramen-nb3.jpg","w":1152,"h":864,"th":"thumbs/images__06-tonkotsu-ramen-nb3.jpg","label":"Source (#06 Ramen)"}],"nb21":{"file":"images/42-style-transfer-ukiyoe-nb21.jpg","w":1200,"h":896,"th":"thumbs/images__42-style-transfer-ukiyoe-nb21.jpg","sec":10.85,"frames":null},"nb3":{"file":"images/42-style-transfer-ukiyoe-nb3.jpg","w":1152,"h":864,"th":"thumbs/images__42-style-transfer-ukiyoe-nb3.jpg","sec":26.81,"frames":null}},{"id":"01-icelandic-fisherman","n":1,"round":1,"kind":"t2i","cat":"Photography","title":"Blue-Hour Harbor Portrait","theme":"Candid 35mm film portraiture, wet skin texture, natural pores, rain droplets, mixed warm/cool lighting","tests":"Photorealism, age & skin fidelity, subtle water droplets on beard/fabric, natural film grain vs. plastic AI sheen.","prompt":"A candid 35mm film street portrait of a weathered 68-year-old Icelandic fisherman standing outside a misty harbor caf\u00e9 at blue hour, fine droplets of drizzle on his yellow waxed-canvas raincoat and silver beard, warm tungsten interior light glowing through the rain-streaked window behind him, shot on Leica M6 with 50mm f/1.4, Kodak Portra 800 film grain, natural weathered skin texture, unposed gaze.","aspect":"3:4","inputs":[],"nb21":{"file":"images/01-icelandic-fisherman-nb21.jpg","w":896,"h":1200,"th":"thumbs/images__01-icelandic-fisherman-nb21.jpg","sec":15.87,"frames":null},"nb3":{"file":"images/01-icelandic-fisherman-nb3.jpg","w":864,"h":1152,"th":"thumbs/images__01-icelandic-fisherman-nb3.jpg","sec":7.61,"frames":null}},{"id":"02-swiss-poster","n":2,"round":1,"kind":"t2i","cat":"Typography & Graphic Design","title":"1968 Swiss Exhibition Poster","theme":"International Typographic Style, multi-size exact text rendering, geometric grid discipline, archival paper texture","tests":"Exact spelling across multiple text blocks (including umlaut 'Z\u00dcRICH'), crisp hierarchy, alignment, and print authenticity.","prompt":"A bold 1968 Swiss International Style exhibition poster for a fictional museum show. Top left in small crisp Helvetica: \"KUNSTHALLE Z\u00dcRICH \u00b7 OCT 14 \u2013 DEC 22\". Large geometric Swiss-red and matte-black interlocking circles and diagonal bars in the center. Giant stacked headline across the middle: \"FORM & FREQUENCY\". Bottom right caption block in clean small sans-serif: \"SYMPOSIUM ON KINETIC TYPOGRAPHY / ADMISSION FREE / HALL B\". Printed on slightly textured off-white archival paper with subtle ink registration.","aspect":"3:4","inputs":[],"nb21":{"file":"images/02-swiss-poster-nb21.jpg","w":896,"h":1200,"th":"thumbs/images__02-swiss-poster-nb21.jpg","sec":15.46,"frames":null},"nb3":{"file":"images/02-swiss-poster-nb3.jpg","w":864,"h":1152,"th":"thumbs/images__02-swiss-poster-nb3.jpg","sec":15.05,"frames":null}},{"id":"03-youtube-thumbnail","n":3,"round":1,"kind":"t2i","cat":"Creator & Marketing","title":"High-CTR Tech YouTube Thumbnail","theme":"Creator packaging, expressive pose, glowing hardware focal point, ultra-readable headline, studio rim lighting","tests":"Real-world YouTube thumbnail layout, facial expression energy, hands holding a complex object, punchy readable typography.","prompt":"A high-contrast YouTube tech review thumbnail. On the left, an energetic young hardware engineer in a dark charcoal hoodie looks amazed while holding up a glowing translucent miniature desktop supercomputer cube in his palms. On the right, ultra-bold pure white all-caps sans-serif text with a crisp dark drop shadow stacked on two lines: \"TINY BOX.\" on top and \"INSANE POWER\" much larger underneath. Deep slate-black studio background with electric cyan and warm amber rim lights, clean composition, zero clutter, readable at mobile size.","aspect":"16:9","inputs":[],"nb21":{"file":"images/03-youtube-thumbnail-nb21.jpg","w":1376,"h":768,"th":"thumbs/images__03-youtube-thumbnail-nb21.jpg","sec":31.44,"frames":null},"nb3":{"file":"images/03-youtube-thumbnail-nb3.jpg","w":1344,"h":756,"th":"thumbs/images__03-youtube-thumbnail-nb3.jpg","sec":43.77,"frames":null}},{"id":"04-espresso-cutaway","n":4,"round":1,"kind":"t2i","cat":"Diagrams & Infographics","title":"Espresso Machine Cutaway Blueprint","theme":"Isometric mechanical cutaway, architectural illustration, accurate leader-line callout labels","tests":"Mechanical coherence, cutaway geometry, and whether callout labels actually point to the right components with zero typos.","prompt":"A clean isometric technical cutaway diagram of an espresso machine on a warm ivory drafting-paper background, rendered in crisp architectural line art with muted terracotta, brass, and slate-blue washes. Distinct labeled callouts with thin leader lines pointing accurately to each component: \"WATER RESERVOIR\", \"COPPER BOILER\", \"PRESSURE GAUGE\", \"PORTAFILTER\", \"STEAM WAND\", and \"DRIP TRAY\". Title in top-left corner: \"ESPRESSO EXTRACTION ANATOMY\".","aspect":"16:9","inputs":[],"nb21":{"file":"images/04-espresso-cutaway-nb21.jpg","w":1376,"h":768,"th":"thumbs/images__04-espresso-cutaway-nb21.jpg","sec":26.56,"frames":null},"nb3":{"file":"images/04-espresso-cutaway-nb3.jpg","w":1344,"h":756,"th":"thumbs/images__04-espresso-cutaway-nb3.jpg","sec":17.21,"frames":null}},{"id":"05-brutalist-library","n":5,"round":1,"kind":"t2i","cat":"Architecture","title":"Cantilevered Concrete & Glass Library","theme":"Editorial architectural photography, simultaneous interior visibility & exterior glass reflections, misty canyon sunrise","tests":"Complex glass reflection/transmission physics, straight architectural verticals, concrete/wood material realism.","prompt":"Architectural photography of a cantilevered brutalist concrete and floor-to-ceiling glass library perched above a misty pine canyon in British Columbia at sunrise. Inside, warm oak bookshelves and reading lamps glow softly; the glass facade simultaneously shows both the interior shelves and crisp mirror reflections of the golden sunrise clouds and pine canopy. Shot on tilt-shift 24mm lens, crisp straight verticals, Architectural Digest editorial style.","aspect":"16:9","inputs":[],"nb21":{"file":"images/05-brutalist-library-nb21.jpg","w":1376,"h":768,"th":"thumbs/images__05-brutalist-library-nb21.jpg","sec":13.71,"frames":null},"nb3":{"file":"images/05-brutalist-library-nb3.jpg","w":1344,"h":756,"th":"thumbs/images__05-brutalist-library-nb3.jpg","sec":6.91,"frames":null}},{"id":"06-tonkotsu-ramen","n":6,"round":1,"kind":"t2i","cat":"Photography","title":"Macro Tonkotsu Ramen Physics","theme":"Close-up editorial food photography, glossy translucent broth, chili oil droplets, jammy egg yolk, backlit steam","tests":"Liquid/oil surface tension, subsurface scattering on egg yolk and broth, delicate steam wisps, appetizing realism.","prompt":"Ultra-detailed macro food photography of a freshly ladled bowl of rich tonkotsu ramen on a charred cedar counter. Translucent glistening amber broth with floating droplets of chili oil, a perfectly halved soft-boiled ajitsuke tamago with jammy orange yolk, charred chashu pork belly with seared fat marbling, crisp scallions, black garlic oil swirl, and delicate wisps of rising steam backlit by warm Izakaya lantern light. 100mm macro lens, razor-sharp focus on the egg yolk.","aspect":"4:3","inputs":[],"nb21":{"file":"images/06-tonkotsu-ramen-nb21.jpg","w":1200,"h":896,"th":"thumbs/images__06-tonkotsu-ramen-nb21.jpg","sec":12.19,"frames":null},"nb3":{"file":"images/06-tonkotsu-ramen-nb3.jpg","w":1152,"h":864,"th":"thumbs/images__06-tonkotsu-ramen-nb3.jpg","sec":12.42,"frames":null}},{"id":"07-steampunk-diorama","n":7,"round":1,"kind":"t2i","cat":"3D & Miniature","title":"Steampunk Watchmaker Cutaway Diorama","theme":"Floating 3-story isometric miniature cutaway, handcrafted clay/brass textures, warm tiny LED lighting","tests":"Dense micro-detail fidelity across three distinct floors without turning into garbled mush, cohesive isometric projection.","prompt":"An intricate isometric cutaway 3D diorama of a cozy three-story steampunk watchmaker's workshop floating on a dark midnight background. Ground floor: tiny brass storefronts and a cobblestone streetlamp; second floor: cluttered workbench with microscopic gears, magnifying lenses, and glowing vacuum tubes; rooftop: a miniature brass observatory dome with a tiny telescope aimed at a crescent moon. Rendered like handcrafted clay, polished brass, and warm miniature LED lighting.","aspect":"1:1","inputs":[],"nb21":{"file":"images/07-steampunk-diorama-nb21.jpg","w":1024,"h":1024,"th":"thumbs/images__07-steampunk-diorama-nb21.jpg","sec":15.35,"frames":null},"nb3":{"file":"images/07-steampunk-diorama-nb3.jpg","w":1024,"h":1024,"th":"thumbs/images__07-steampunk-diorama-nb3.jpg","sec":11.01,"frames":null}},{"id":"08-modular-synth","n":8,"round":1,"kind":"t2i","cat":"Product & Industrial Design","title":"Pocket Modular Synthesizer","theme":"Dieter Rams / Teenage Engineering industrial design, bead-blasted aluminum, knurled knobs, recessed OLED UI","tests":"Precision hardware geometry, tiny legible OLED screen graphics & text ('124 BPM \u00b7 SAW'), metallic machining & studio shadows.","prompt":"Studio industrial product photography of a sleek pocket-sized modular audio synthesizer inspired by Dieter Rams and Teenage Engineering. Matte bead-blasted silver aluminum chassis, four precision knurled anodized orange and graphite rotary knobs, a crisp tiny recessed OLED screen displaying a green sine waveform and \"124 BPM \u00b7 SAW\", tactile mechanical grid buttons with subtle legends. Resting at a 30-degree angle on pale travertine stone with soft directional studio softbox lighting and gentle cast shadows.","aspect":"16:9","inputs":[],"nb21":{"file":"images/08-modular-synth-nb21.jpg","w":1376,"h":768,"th":"thumbs/images__08-modular-synth-nb21.jpg","sec":10.26,"frames":null},"nb3":{"file":"images/08-modular-synth-nb3.jpg","w":1344,"h":756,"th":"thumbs/images__08-modular-synth-nb3.jpg","sec":18.54,"frames":null}},{"id":"09-seaside-train-anime","n":9,"round":1,"kind":"t2i","cat":"Illustration & Anime","title":"Hand-Painted Seaside Rail Station","theme":"Ghibli-inspired gouache & watercolor background art, sunlit cumulus clouds, turquoise shallows, warm nostalgia","tests":"Authentic hand-painted gouache brushwork, atmospheric light, whimsical storytelling, avoiding generic digital-anime gloss.","prompt":"A lush hand-painted watercolor and gouache anime background illustration of a seaside train station built on wooden stilts over crystal-clear turquoise shallows. Towering sunlit cumulus clouds fill the summer sky, a vintage cream-and-teal single-car electric train approaches along a half-submerged rail track, laundry flutters from a tiny ticket booth covered in bougainvillea, and a small black cat naps on a wooden bench. Warm nostalgic daylight, visible brushwork, no characters in foreground.","aspect":"16:9","inputs":[],"nb21":{"file":"images/09-seaside-train-anime-nb21.jpg","w":1376,"h":768,"th":"thumbs/images__09-seaside-train-anime-nb21.jpg","sec":11.28,"frames":null},"nb3":{"file":"images/09-seaside-train-anime-nb3.jpg","w":1344,"h":756,"th":"thumbs/images__09-seaside-train-anime-nb3.jpg","sec":9.86,"frames":null}},{"id":"10-astronomer-knight","n":10,"round":1,"kind":"t2i","cat":"Fine Art & Painting","title":"Chiaroscuro Astronomer-Knight Oil Painting","theme":"Old Masters Baroque oil painting (Rembrandt/Caravaggio), dramatic chiaroscuro, impasto texture, Gothic ruin under eclipse","tests":"True painterly impasto brushwork, aged varnish craquelure, single-source golden astrolabe lighting, mythic atmosphere.","prompt":"A dramatic classical oil painting in the style of Rembrandt and Caravaggio depicting a lone medieval astronomer-knight standing inside a ruined Gothic cathedral dome open to a swirling eclipse sky. He holds an ornate glowing brass astrolabe that casts warm golden chiaroscuro light across his scarred face, weathered velvet cloak, and engraved steel pauldrons. Thick impasto brushwork, aged varnish craquelure texture, deep umber shadows.","aspect":"3:4","inputs":[],"nb21":{"file":"images/10-astronomer-knight-nb21.jpg","w":896,"h":1200,"th":"thumbs/images__10-astronomer-knight-nb21.jpg","sec":12.93,"frames":null},"nb3":{"file":"images/10-astronomer-knight-nb3.jpg","w":864,"h":1152,"th":"thumbs/images__10-astronomer-knight-nb3.jpg","sec":10.11,"frames":null}},{"id":"11-neotokyo-alley","n":11,"round":1,"kind":"t2i","cat":"Cinema & Sci-Fi","title":"2089 Neo-Tokyo Rain Market","theme":"Wide anamorphic cyberpunk film still, wet neon puddle reflections, bilingual English + Japanese neon signage","tests":"Atmospheric depth, crisp bilingual neon lettering ('SYNTH RAMEN', '24H CYBERNETICS', '\u96fb\u8133\u4fee\u7406'), realistic rain puddles.","prompt":"Wide cinematic film still of a rain-soaked Neo-Tokyo back-alley night market in 2089. Towering stacked ramen stalls, tangled overhead power cables, steam vents, and crisp legible glowing neon signs reading \"SYNTH RAMEN\", \"24H CYBERNETICS\", and \"\u96fb\u8133\u4fee\u7406\". A lone courier in a translucent iridescent raincoat stands with their back to the camera beside a beat-up electric hover-moped, reflected vividly in shimmering magenta and cyan puddles on cracked asphalt. Anamorphic lens flare, 35mm cinema aesthetic.","aspect":"16:9","inputs":[],"nb21":{"file":"images/11-neotokyo-alley-nb21.jpg","w":1376,"h":768,"th":"thumbs/images__11-neotokyo-alley-nb21.jpg","sec":18.37,"frames":null},"nb3":{"file":"images/11-neotokyo-alley-nb3.jpg","w":1344,"h":756,"th":"thumbs/images__11-neotokyo-alley-nb3.jpg","sec":7.56,"frames":null}},{"id":"12-pancake-comic","n":12,"round":1,"kind":"t2i","cat":"Sequential & Storytelling","title":"4-Panel Pancake Disaster Comic Strip","theme":"Ligne-claire Sunday comic strip, multi-panel character consistency, comedic action sequence, clean speech bubbles","tests":"Holding the exact same ginger cat character & props across 4 distinct sequential panels with accurate dialogue text.","prompt":"A clean 4-panel Sunday comic strip in vibrant modern ligne-claire ink and watercolor style with neat white gutters. Same ginger tabby cat wearing tiny round spectacles and a blue bowtie in all four panels. Panel 1: The cat proudly places a towering stack of pancakes on a sunny kitchen table, speech bubble: \"PERFECTION.\" Panel 2: A tiny robotic vacuum zooms into frame beneath the table leg, speech bubble: \"WAIT\u2014NO!\" Panel 3: Motion-blurred chaos as the table wobbles and pancakes fly sky-high. Panel 4: The cat sits completely deadpan with a single pancake draped flat over its head like a beret, speech bubble: \"THIS IS FINE.\"","aspect":"1:1","inputs":[],"nb21":{"file":"images/12-pancake-comic-nb21.jpg","w":1024,"h":1024,"th":"thumbs/images__12-pancake-comic-nb21.jpg","sec":19.65,"frames":null},"nb3":{"file":"images/12-pancake-comic-nb3.jpg","w":1024,"h":1024,"th":"thumbs/images__12-pancake-comic-nb3.jpg","sec":23.1,"frames":null}},{"id":"13-spatial-counting","n":13,"round":1,"kind":"t2i","cat":"Spatial & Logic Stress Test","title":"Exact Counting & Color-Binding Tabletop","theme":"Strict left-to-right spatial layout, exact object count (3 apples, 1 duck, 1 pen), precise color/material binding","tests":"Classic AI failure mode: exact counting, left/center/right spatial ordering, zero attribute bleeding or extra objects.","prompt":"A clean studio tabletop photograph taken straight-on against a neutral pale-grey backdrop, arranged neatly from left to right on a light maple wood table: on the far left, exactly three glossy red apples stacked in a small pyramid; in the exact center, a tall clear glass pitcher half-filled with bright blue water sitting beside a single yellow rubber duck; on the far right, an open hardcover green book lying flat with a silver fountain pen resting diagonally across its right page. Even natural window lighting, zero extra objects.","aspect":"16:9","inputs":[],"nb21":{"file":"images/13-spatial-counting-nb21.jpg","w":1376,"h":768,"th":"thumbs/images__13-spatial-counting-nb21.jpg","sec":24.43,"frames":null},"nb3":{"file":"images/13-spatial-counting-nb3.jpg","w":1344,"h":756,"th":"thumbs/images__13-spatial-counting-nb3.jpg","sec":30.88,"frames":null}},{"id":"14-lisbon-sketchbook","n":14,"round":1,"kind":"t2i","cat":"Illustration & Sketch","title":"Lisbon Tram 28 Travel Sketchbook","theme":"Open Moleskine watercolor sketchbook photographed on a caf\u00e9 table, ink hatching + wet watercolor bleeds, cursive note","tests":"Mixed reality (photo of a real sketchbook containing hand-drawn art), authentic paper spine bend, handwritten marginalia.","prompt":"An open Moleskine watercolor sketchbook photographed slightly from above on a caf\u00e9 table, displaying a vibrant ink-and-watercolor urban sketch spanning both pages of a narrow Lisbon alleyway with a yellow Tram 28 climbing cobbled hills, wrought-iron balconies, hanging potted geraniums, and terracotta rooftops. Loose sepia fountain-pen linework, energetic wet-on-wet watercolor bleeds, handwritten small marginal note in neat cursive: \"Alfama \u00b7 4:15 PM\". A brass fountain pen and travel watercolor tin rest at the edge of the page.","aspect":"4:3","inputs":[],"nb21":{"file":"images/14-lisbon-sketchbook-nb21.jpg","w":1200,"h":896,"th":"thumbs/images__14-lisbon-sketchbook-nb21.jpg","sec":11.81,"frames":null},"nb3":{"file":"images/14-lisbon-sketchbook-nb3.jpg","w":1152,"h":864,"th":"thumbs/images__14-lisbon-sketchbook-nb3.jpg","sec":9.2,"frames":null}},{"id":"15-fintech-ui-dashboard","n":15,"round":1,"kind":"t2i","cat":"UI & Product Design","title":"Dark-Mode SaaS Analytics Dashboard","theme":"Linear/Stripe-grade desktop UI mockup, KPI cards, glowing area chart, clean sidebar & table micro-typography","tests":"Pixel-aligned UI layout discipline, crisp small UI text & numbers ('$148,920', '+12.4%', '94.2% Retention'), coherent icons.","prompt":"A razor-sharp, presentation-ready UI design showcase of a sleek dark-mode desktop fintech analytics dashboard named \"PULSE\" floating on a subtle dark indigo gradient background. Left sidebar navigation with clean icons (\"Overview\", \"Cashflow\", \"Invoices\", \"Forecast\", \"Settings\"). Top KPI cards showing \"$148,920\" (+12.4%), \"94.2% Retention\", and \"18 Active Deals\". Main panel displays a smooth glowing emerald-and-cyan area chart labeled \"Monthly Recurring Revenue\", and a neat right-hand activity feed table with crisp readable rows. Ultra-clean typography, pixel-aligned spacing, modern Linear/Stripe aesthetic.","aspect":"16:9","inputs":[],"nb21":{"file":"images/15-fintech-ui-dashboard-nb21.jpg","w":1376,"h":768,"th":"thumbs/images__15-fintech-ui-dashboard-nb21.jpg","sec":27.55,"frames":null},"nb3":{"file":"images/15-fintech-ui-dashboard-nb3.jpg","w":1344,"h":756,"th":"thumbs/images__15-fintech-ui-dashboard-nb3.jpg","sec":30.47,"frames":null}},{"id":"16-surreal-ocean-door","n":16,"round":1,"kind":"t2i","cat":"Surreal & Conceptual","title":"Salt Flat Doorway to the Ocean","theme":"Magritte-inspired surreal fine-art photography, impossible portal physics, dry hexagonal salt tiles vs. pouring seawater","tests":"Seamless physical blending of an impossible concept \u2014 water pouring realistically out of a standalone door frame onto dry salt.","prompt":"A surreal fine-art photograph in the spirit of Ren\u00e9 Magritte meets modern conceptual photography: a freestanding antique wooden door painted faded seafoam green stands upright in the middle of a vast cracked white salt flat under a bruised twilight sky. The door is swung half open, and through the doorway instead of desert there is a churning turquoise ocean wave frozen mid-curl, pouring real foaming seawater out onto the dry hexagonal salt tiles at the threshold. Crisp realism, haunting poetic stillness.","aspect":"3:4","inputs":[],"nb21":{"file":"images/16-surreal-ocean-door-nb21.jpg","w":896,"h":1200,"th":"thumbs/images__16-surreal-ocean-door-nb21.jpg","sec":12.3,"frames":null},"nb3":{"file":"images/16-surreal-ocean-door-nb3.jpg","w":864,"h":1152,"th":"thumbs/images__16-surreal-ocean-door-nb3.jpg","sec":8.98,"frames":null}},{"id":"17-papercut-shadowbox","n":17,"round":1,"kind":"t2i","cat":"Craft & Tactile","title":"Backlit Layered Paper-Cut Shadowbox","theme":"Handcrafted 7-layer cotton cardstock diorama inside an oak frame, warm golden LED backlighting, visible cut paper edges","tests":"Tactile paper fiber realism, true multi-plane depth separation, soft shadow falloff between physical cardstock layers.","prompt":"A handcrafted multi-layered paper-cut shadowbox diorama inside a natural oak square frame depicting a snowy mountain forest at night. Seven distinct overlapping layers of matte heavy cotton cardstock in deep navy, slate blue, frost mint, and warm cream form silhouetted pine trees, a winding river, a tiny glowing cabin, and a stag standing on a ridge under a cut-out starry sky and crescent moon. Warm golden LED backlight glowing softly between the paper layers, visible paper edges and subtle fibrous paper texture.","aspect":"1:1","inputs":[],"nb21":{"file":"images/17-papercut-shadowbox-nb21.jpg","w":1024,"h":1024,"th":"thumbs/images__17-papercut-shadowbox-nb21.jpg","sec":12.74,"frames":null},"nb3":{"file":"images/17-papercut-shadowbox-nb3.jpg","w":1024,"h":1024,"th":"thumbs/images__17-papercut-shadowbox-nb3.jpg","sec":7.16,"frames":null}},{"id":"18-jellyfish-lithograph","n":18,"round":1,"kind":"t2i","cat":"Diagrams & Infographics","title":"19th-Century Natural History Plate","theme":"Ernst Haeckel vintage scientific lithograph, fine ink stippling, cross-section biology, engraved Latin plate caption","tests":"Delicate symmetrical biological linework, authentic aged paper lithograph texture, engraved serif typography.","prompt":"An authentic 19th-century vintage natural history lithograph plate on lightly foxed cream parchment paper depicting the life cycle of a bioluminescent deep-sea jellyfish alongside cross-section anatomical details of its bell, tentacles, and glowing photophores. Ultra-fine ink stippling, hand-tinted cobalt, coral, and pale gold washes, subtle double-line border, and elegant engraved serif header at bottom center reading \"PELAGIA LUMINESCENS \u00b7 TAB. XIV\".","aspect":"3:4","inputs":[],"nb21":{"file":"images/18-jellyfish-lithograph-nb21.jpg","w":896,"h":1200,"th":"thumbs/images__18-jellyfish-lithograph-nb21.jpg","sec":12.28,"frames":null},"nb3":{"file":"images/18-jellyfish-lithograph-nb3.jpg","w":864,"h":1152,"th":"thumbs/images__18-jellyfish-lithograph-nb3.jpg","sec":10.61,"frames":null}},{"id":"19-titan-orbital-elevator","n":19,"round":1,"kind":"t2i","cat":"Cinema & Sci-Fi","title":"Titan Orbital Ring Elevator","theme":"21:9 ultra-wide hard-surface sci-fi concept art, monumental megalithic scale, amber atmospheric haze (Syd Mead / Dune)","tests":"Ultra-wide 21:9 composition, convincing megastructure scale cues (tiny snow-crawlers & astronauts), atmospheric haze.","prompt":"Ultra-wide cinematic sci-fi concept art of a colossal weathered orbital ring elevator anchoring into a frozen methane sea on Titan. Massive brutalist steel pylons disappear upward into dense amber-orange atmospheric haze, dwarfed by tiny expedition snow-crawlers with warm yellow headlights crossing the fractured ice ridge in the foreground. Two astronauts in bulky orange-and-white EVA suits stand on a rocky overlook for scale. Painterly realism in the style of Syd Mead and Denis Villeneuve's Dune.","aspect":"21:9","inputs":[],"nb21":{"file":"images/19-titan-orbital-elevator-nb21.jpg","w":1584,"h":672,"th":"thumbs/images__19-titan-orbital-elevator-nb21.jpg","sec":13.44,"frames":null},"nb3":{"file":"images/19-titan-orbital-elevator-nb3.jpg","w":1493,"h":640,"th":"thumbs/images__19-titan-orbital-elevator-nb3.jpg","sec":11.05,"frames":null}},{"id":"20-risograph-record-shop","n":20,"round":1,"kind":"t2i","cat":"Typography & Graphic Design","title":"3-Color Risograph Record Shop Zine","theme":"Indie risograph printmaking, strict 3-ink palette (fluorescent pink, cobalt blue, sunflower yellow), halftone & misregistration","tests":"Style discipline: staying true to a 3-color overprint risograph palette with authentic halftone grain and ink registration offset.","prompt":"A vibrant 3-color risograph print illustration using only fluorescent pink, cobalt blue, and sunflower yellow soy inks on warm recycled speckled paper. Depicts a bustling cozy independent vinyl record shop packed with crate-diggers, quirky hand-drawn album covers, hanging potted monstera plants, a cat perched on a turntable, and a banner reading \"SIDE B RECORDS\". Authentic visible halftone dot screens, charming slight misregistration where inks overlap into purple and vibrant green.","aspect":"3:4","inputs":[],"nb21":{"file":"images/20-risograph-record-shop-nb21.jpg","w":896,"h":1200,"th":"thumbs/images__20-risograph-record-shop-nb21.jpg","sec":14.93,"frames":null},"nb3":{"file":"images/20-risograph-record-shop-nb3.jpg","w":864,"h":1152,"th":"thumbs/images__20-risograph-record-shop-nb3.jpg","sec":13.96,"frames":null}},{"id":"21-red-panda-vinyl-toy","n":21,"round":1,"kind":"t2i","cat":"3D & Miniature","title":"Designer Blind-Box Vinyl Toy","theme":"Collectible stylized 3D character render, matte vinyl vs. glossy acrylic visor contrast, soft pastel studio GI","tests":"Material separation (matte painted vinyl vs. clear glossy bubble dome refraction), adorable silhouette & character polish.","prompt":"A charming 3D studio product render of an adorable collectible designer vinyl blind-box toy figure: a chubby little red panda dressed as a tiny retro astronaut in a pastel mint-and-cream spacesuit with a clear glossy bubble helmet, chunky magnetic boots, and a miniature glowing star lantern held in both paws. Soft matte vinyl body contrasting with glossy acrylic visor reflections, tiny painted blush cheeks, seamless pastel peach studio sweep background, Octane Render soft global illumination.","aspect":"1:1","inputs":[],"nb21":{"file":"images/21-red-panda-vinyl-toy-nb21.jpg","w":1024,"h":1024,"th":"thumbs/images__21-red-panda-vinyl-toy-nb21.jpg","sec":13.4,"frames":null},"nb3":{"file":"images/21-red-panda-vinyl-toy-nb3.jpg","w":1024,"h":1024,"th":"thumbs/images__21-red-panda-vinyl-toy-nb3.jpg","sec":7.9,"frames":null}},{"id":"22-escher-courtyard","n":22,"round":1,"kind":"t2i","cat":"Architecture","title":"Modernist Escher Impossible Courtyard","theme":"Recursive multi-gravity architecture, travertine & sage tile, sunlit geometric shadows, tiny figures walking on walls/ceilings","tests":"Optical paradox coherence: maintaining crisp architectural realism while executing impossible 4-direction staircases.","prompt":"A clean, luminous modernist architectural photograph of an M.C. Escher-inspired impossible courtyard made of travertine marble, sage ceramic tiles, and brushed brass railings. Interlocking staircases ascend simultaneously in four gravitational directions around a central sunlit pool where crisp geometric shadows fall cleanly across every plane, with tiny figures in colorful linen outfits strolling upright along walls and inverted landings. Crisp Mediterranean afternoon sunlight, razor-sharp architectural clarity.","aspect":"1:1","inputs":[],"nb21":{"file":"images/22-escher-courtyard-nb21.jpg","w":1024,"h":1024,"th":"thumbs/images__22-escher-courtyard-nb21.jpg","sec":15.91,"frames":null},"nb3":{"file":"images/22-escher-courtyard-nb3.jpg","w":1024,"h":1024,"th":"thumbs/images__22-escher-courtyard-nb3.jpg","sec":30.94,"frames":null}},{"id":"23-surfer-barrel-wave","n":23,"round":1,"kind":"t2i","cat":"Photography","title":"High-Speed Golden-Hour Barrel Wave","theme":"1/4000s in-water action sports photography, frozen spray crystals, backlit emerald wave tube, dynamic human anatomy","tests":"Dynamic crouching human pose under extreme water distortion, refracted golden sunlight through glassy curving water.","prompt":"High-speed sports action photograph capturing a surfer carving deep inside the barreling tube of a massive glassy emerald ocean wave at golden hour. Thousands of individual backlit water droplets and exploding spray crystals frozen tack-sharp at 1/4000s shutter speed, golden sunlight refracting through the translucent curling lip of the wave above the surfer's crouched silhouette, natural dynamic motion and authentic anatomy. Shot from an in-water fisheye housing.","aspect":"16:9","inputs":[],"nb21":{"file":"images/23-surfer-barrel-wave-nb21.jpg","w":1376,"h":768,"th":"thumbs/images__23-surfer-barrel-wave-nb21.jpg","sec":15.17,"frames":null},"nb3":{"file":"images/23-surfer-barrel-wave-nb3.jpg","w":1344,"h":756,"th":"thumbs/images__23-surfer-barrel-wave-nb3.jpg","sec":15.06,"frames":null}},{"id":"24-matcha-brand-flatlay","n":24,"round":1,"kind":"t2i","cat":"Product & Industrial Design","title":"Kiri Matcha Brand Identity Flat-Lay","theme":"Cohesive multi-item brand packaging, curved cylindrical gold-foil lettering, letterpress cards, ceramic/bamboo textures","tests":"Brand consistency across multiple 3D surfaces \u2014 curved tin embossing, paper box emblem, frothy matcha texture, tiny card URL.","prompt":"Overhead editorial brand-identity flat-lay photograph for a fictional specialty Japanese matcha brand called \"KIRI MATCHA\" on warm honed limestone. Includes: a matte forest-green cylindrical tin with embossed gold foil text \"KIRI MATCHA \u00b7 CEREMONIAL UJI\", a minimalist cream linen paper box with matching green emblem, a handcrafted speckled ceramic chawan bowl holding frothy vibrant emerald matcha, a bamboo chasen whisk, and two heavy letterpress business cards reading \"kirimatcha.jp\". Soft natural north-window daylight with crisp soft shadows.","aspect":"4:3","inputs":[],"nb21":{"file":"images/24-matcha-brand-flatlay-nb21.jpg","w":1200,"h":896,"th":"thumbs/images__24-matcha-brand-flatlay-nb21.jpg","sec":18.58,"frames":null},"nb3":{"file":"images/24-matcha-brand-flatlay-nb3.jpg","w":1152,"h":864,"th":"thumbs/images__24-matcha-brand-flatlay-nb3.jpg","sec":15.02,"frames":null}}];
+  const HAS_DOM = typeof document !== 'undefined';
+
+  const MODELS = {
+    nb21: { label: 'Nano Banana 2.1', cls: 'm21', tint: 'var(--c21)' },
+    nb3: { label: 'Nano Banana 3', cls: 'm3', tint: 'var(--c3)' },
+  };
+  const CHAPTERS = [
+    { round: 2, name: 'Creative & Edits' },
+    { round: 1, name: 'Core Visuals' },
+  ];
+  const ICON = {
+    left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+    right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg>',
+    grid: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>',
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    wipe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 7l-5 5 5 5M14.5 7l5 5-5 5"/></svg>',
+    minus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 12h12"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg>',
+  };
+
+  // Layout constants, in rem. They mirror the CSS: label row, gaps, transport, film strip.
+  const K = { L: 2.7, G: 1.4, GV: 1.1, GVS: 0.6, TB: 3.3, STRIP: 4.8, GS: 0.55, RMIN: 0.46, RMAX: 0.6, TEE: 1.2 };
+
+  const isSM = d => d.kind === 'stopmotion_grid' || d.kind === 'stopmotion_chain';
+  const ar = o => o.w / o.h;
+  const shownInputs = d => (d.kind === 'stopmotion_chain' ? [] : d.inputs);
+  const frameCount = d => (d.kind === 'stopmotion_grid' ? 9 : d.nb3.frames.length);
+
+  function pairs(d) {
+    const out = [{ id: 'm', a: 'nb21', b: 'nb3', name: '2.1 vs 3' }];
+    const ins = shownInputs(d);
+    if (ins.length === 1) {
+      const close = k => Math.abs(ar(ins[0]) / ar(d[k]) - 1) < 0.04;
+      if (close('nb21')) out.push({ id: 'o21', a: 'in0', b: 'nb21', name: 'Original vs 2.1' });
+      if (close('nb3')) out.push({ id: 'o3', a: 'in0', b: 'nb3', name: 'Original vs 3' });
+    }
+    return out;
+  }
+
+  /**
+   * Pure layout solver. Given the stage box (W x H px), the rem size R and a slide,
+   * returns pixel sizes for every image box so the slide fills the stage without
+   * cropping or overflowing. `used` is the total footprint, for verification.
+   */
+  function computeLayout(view, W, H, R, d, opt) {
+    const L = K.L * R, G = K.G * R, GV = K.GV * R, GVS = K.GVS * R, TB = K.TB * R;
+    const a21 = ar(d.nb21), a3 = ar(d.nb3);
+    const sm = isSM(d);
+    const sizes = {};
+    const box = (a, h) => ({ w: Math.max(1, Math.floor(a * h)), h: Math.max(1, Math.floor(h)) });
+    let type = view, used = { w: 0, h: 0 };
+
+    if (view === 'side') {
+      const Hh = H - (sm ? TB : 0);
+      const ins = shownInputs(d);
+      type = 'row';
+      if (!ins.length) {
+        const h = Math.min(Hh - L, (W - G) / (a21 + a3));
+        sizes.nb21 = box(a21, h); sizes.nb3 = box(a3, h);
+        used = { w: sizes.nb21.w + sizes.nb3.w + G, h: sizes.nb3.h + L };
+      } else if (ins.length === 1) {
+        const ai = ar(ins[0]);
+        const hRow = Math.min(Hh - L, (W - 2 * G) / (ai + a21 + a3));
+        const hTee = Math.min((W - G) / (a21 + a3), (Hh - L - GV) / (1 + K.RMIN));
+        if (hTee >= K.TEE * hRow) {
+          // Wide images: a compact original on top buys much larger results underneath.
+          const hi = Math.min(Hh - L - GV - hTee, K.RMAX * hTee);
+          type = 'tee';
+          sizes.in0 = box(ai, hi); sizes.nb21 = box(a21, hTee); sizes.nb3 = box(a3, hTee);
+          used = { w: sizes.nb21.w + sizes.nb3.w + G, h: sizes.in0.h + GV + L + sizes.nb3.h };
+        } else {
+          sizes.in0 = box(ai, hRow); sizes.nb21 = box(a21, hRow); sizes.nb3 = box(a3, hRow);
+          used = { w: sizes.in0.w + sizes.nb21.w + sizes.nb3.w + 2 * G, h: sizes.nb3.h + L };
+        }
+      } else {
+        // Several references stack in one column that is exactly as tall as a result panel.
+        const k = ins.length, c = (k - 1) * (L + GVS);
+        const s = ins.reduce((t, x) => t + 1 / ar(x), 0);
+        const h = Math.min(Hh - L, (W - 2 * G + c / s) / (1 / s + a21 + a3));
+        const wr = (h - c) / s;
+        let col = k * L + (k - 1) * GVS;
+        ins.forEach((x, i) => {
+          sizes['in' + i] = { w: Math.max(1, Math.floor(wr)), h: Math.max(1, Math.floor(wr / ar(x))) };
+          col += sizes['in' + i].h;
+        });
+        sizes.nb21 = box(a21, h); sizes.nb3 = box(a3, h);
+        used = { w: sizes.in0.w + sizes.nb21.w + sizes.nb3.w + 2 * G, h: Math.max(col, sizes.nb3.h + L) };
+      }
+      if (sm) used.h += TB;
+    } else if (view === 'wipe') {
+      const Hh = H - (sm ? TB : 0);
+      const p = opt.pair;
+      const a = p.a === 'in0' ? ar(d.inputs[0]) : a3;
+      sizes.wipe = box(a, Math.min(Hh - L, W / a));
+      used = { w: sizes.wipe.w, h: sizes.wipe.h + L + (sm ? TB : 0) };
+    } else if (view === 'solo') {
+      const Hh = H - (sm ? TB : 0);
+      const bw = Math.floor(W), bh = Math.floor(Hh - L);
+      sizes.solo = { w: bw, h: bh };
+      const fitIn = (key, o) => {
+        const sc = Math.min(bw / o.w, bh / o.h);
+        sizes['solo:' + key] = { w: Math.floor(o.w * sc), h: Math.floor(o.h * sc) };
+      };
+      shownInputs(d).forEach((x, i) => fitIn('in' + i, x));
+      fitIn('nb21', d.nb21); fitIn('nb3', d.nb3);
+      used = { w: bw, h: bh + L + (sm ? TB : 0) };
+    } else if (view === 'smgrid') {
+      const h = Math.min(H - L - TB, (W - G) / 2);
+      sizes.nb21 = box(1, h); sizes.nb3 = box(1, h);
+      used = { w: 2 * sizes.nb3.w + G, h: sizes.nb3.h + L + TB };
+    } else if (view === 'smchain') {
+      const ST = frameCount(d) <= 10 ? K.STRIP * R : 0;
+      const h = Math.min(H - L - ST - TB, (W - G) / (a21 + a3));
+      sizes.nb21 = box(a21, h); sizes.nb3 = box(a3, h);
+      used = { w: sizes.nb21.w + sizes.nb3.w + G, h: sizes.nb3.h + L + ST + TB };
+    } else if (view === 'frames') {
+      const n = frameCount(d), GS = K.GS * R;
+      const a = Math.min(a21, a3);
+      if (n > 10) {
+        const cols = 6, rows = Math.ceil(n / cols), g = 0.35 * R;
+        const halfW = (W - G) / 2;
+        const h = Math.min((H - TB - L - (rows - 1) * g) / rows, (halfW - (cols - 1) * g) / (cols * a));
+        sizes.nb21 = box(a, h); sizes.nb3 = box(a, h);
+        const gw = cols * sizes.nb3.w + (cols - 1) * g;
+        used = { w: 2 * gw + G, h: rows * sizes.nb3.h + (rows - 1) * g + L + TB };
+      } else {
+        const h = Math.min((H - TB - 2 * L - GV) / 2, (W - (n - 1) * GS) / (n * a));
+        sizes.nb21 = box(a, h); sizes.nb3 = box(a, h);
+        used = { w: n * sizes.nb3.w + (n - 1) * GS, h: 2 * (sizes.nb3.h + L) + GV + TB };
+      }
+    }
+    return { type, sizes, used };
+  }
+
+  globalThis.__NB = { DATA, K, computeLayout, pairs, isSM };
+  if (!HAS_DOM) return;
+
+  // ── State ────────────────────────────────────────────────────
+  const S = {
+    i: 0,
+    mode: 'side',      // side | wipe | solo  (persists across slides)
+    prev: 'side',      // mode to return to when leaving solo
+    solo: 'nb21',
+    lastModel: 'nb21',
+    pair: 'm',
+    wipe: 50,
+    play: true,
+    frame: 0,
+    fps: {},
+    sheet: {},         // stop-motion slides showing their contact sheet
+    prompt: false, grid: false, help: false,
+    gsel: 0,
+  };
+  DATA.forEach(d => { if (isSM(d)) S.fps[d.id] = d.kind === 'stopmotion_grid' ? 5 : (frameCount(d) > 10 ? 6 : 3); });
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pad2 = n => String(n).padStart(2, '0');
+  const cur = () => DATA[S.i];
+  const fit = $('#fit');
+  let lastLayout = null;
+  let timer = null;
+  let sweepRaf = 0;
+  let drag = null;
+
+  function viewOf(d) {
+    if (isSM(d) && !S.sheet[d.id]) return d.kind === 'stopmotion_grid' ? 'smgrid' : 'smchain';
+    if (d.kind === 'stopmotion_chain') return 'frames';
+    return S.mode;
+  }
+
+  function metaText(d, k) {
+    const m = d[k];
+    const t = `${m.sec.toFixed(1)}s`;
+    if (d.kind === 'stopmotion_chain') return `${t} · ${m.frames.length - 1} chained edits`;
+    return `${m.w} × ${m.h} · ${t}`;
+  }
+
+  function sources(d) {
+    const ins = shownInputs(d);
+    const out = ins.map((x, i) => ({
+      key: 'in' + i, cls: 'in', input: true,
+      label: ins.length > 1 ? `Reference ${i + 1}` : 'Original',
+      sub: x.label.replace(/^Ref \d+\s*\((.*)\)$/, '$1'), file: x.file, w: x.w, h: x.h,
+    }));
+    for (const k of ['nb21', 'nb3']) {
+      out.push({ key: k, cls: MODELS[k].cls, label: MODELS[k].label, sub: metaText(d, k), file: d[k].file, w: d[k].w, h: d[k].h });
+    }
+    return out;
+  }
+
+  const curPair = d => { const P = pairs(d); return P.find(p => p.id === S.pair) || P[0]; };
+  const soloKey = d => (sources(d).some(s => s.key === S.solo) ? S.solo : S.lastModel);
+
+  // Decoded-image cache: keeps sprites and neighbours warm so nothing flickers.
+  const IMG = new Map();
+  function getImg(src, onload) {
+    let im = IMG.get(src);
+    if (!im) { im = new Image(); im.decoding = 'async'; im.src = src; IMG.set(src, im); }
+    if (onload && !im.complete) im.addEventListener('load', onload, { once: true });
+    return im;
+  }
+  function preload(i) {
+    const d = DATA[i];
+    if (!d) return;
+    sources(d).forEach(s => getImg(s.file));
+    if (d.kind === 'stopmotion_chain') ['nb21', 'nb3'].forEach(k => d[k].frames.forEach(f => getImg(f.file)));
+  }
+
+  // ── View builders ────────────────────────────────────────────
+  const img = (file, alt, cls = '') =>
+    `<img class="${cls}" src="${esc(file)}" alt="${esc(alt)}" draggable="false" onload="this.classList.add('ld')" onerror="this.classList.add('ld')">`;
+  const label = s => `<span class="chip ${s.cls}">${esc(s.label)}</span><span class="${s.input ? 'sub' : 'meta'}">${esc(s.sub)}</span>`;
+  const panel = s => `
+    <figure class="panel">
+      <figcaption class="lab">${label(s)}</figcaption>
+      <div class="frame zoom" data-size="${s.key}" data-solo="${s.key}">${img(s.file, s.label)}</div>
+    </figure>`;
+  const modelLabel = (d, k) => `<span class="chip ${MODELS[k].cls}">${MODELS[k].label}</span><span class="meta">${esc(metaText(d, k))}</span>`;
+
+  function buildSide(d, lay) {
+    const src = sources(d);
+    const ins = src.filter(s => s.input), ms = src.filter(s => !s.input);
+    let h;
+    if (lay.type === 'tee') {
+      const s = ins[0];
+      h = `
+        <div class="tee-top" data-width="used">
+          <div class="cap"><span class="chip in">${esc(s.label)}</span><span class="sub">${esc(s.sub)}</span></div>
+          <div class="frame zoom" data-size="in0" data-solo="in0">${img(s.file, s.label)}</div>
+          <div></div>
+        </div>
+        <div class="row">${ms.map(panel).join('')}</div>`;
+    } else {
+      const refs = ins.length > 1 ? `<div class="refs">${ins.map(panel).join('')}</div>` : ins.map(panel).join('');
+      h = `<div class="row">${refs}${ms.map(panel).join('')}</div>`;
+    }
+    return h + (isSM(d) ? backBar() : '');
+  }
+
+  function buildWipe(d) {
+    const P = pairs(d), p = curPair(d);
+    const by = Object.fromEntries(sources(d).map(s => [s.key, s]));
+    const A = by[p.a], B = by[p.b];
+    const seg = P.length > 1
+      ? `<div class="seg">${P.map((x, i) => `<button class="${x.id === p.id ? 'on' : ''}" data-pair="${x.id}">${x.name}<kbd>${i + 1}</kbd></button>`).join('')}</div>`
+      : '';
+    return `
+      <div class="wrap">
+        <div class="lab"><span class="chip ${A.cls}">${esc(A.label)}</span>${seg}<span class="chip ${B.cls}">${esc(B.label)}</span></div>
+        <div class="frame curtain" data-size="wipe">
+          ${img(B.file, B.label, 'b')}${img(A.file, A.label, 'a')}
+          <div class="bar"><span class="knob">${ICON.wipe}</span></div>
+        </div>
+      </div>` + (isSM(d) ? backBar() : '');
+  }
+
+  function soloTabs(d) {
+    const key = soloKey(d);
+    const src = sources(d);
+    const active = src.find(s => s.key === key);
+    return `<div class="tabs">${src.map(s => `<button class="chip ${s.key === key ? s.cls : 'ghost'}" data-solo="${s.key}">${esc(s.label)}</button>`).join('')}</div>` +
+      `<span class="${active.input ? 'sub' : 'meta'}">${esc(active.sub)}</span>`;
+  }
+
+  function buildSolo(d) {
+    const key = soloKey(d);
+    return `
+      <div class="wrap">
+        <div class="lab center" id="soloLab">${soloTabs(d)}</div>
+        <div class="solobox" data-size="solo" data-act="unsolo">
+          ${sources(d).map(s => `<img class="${s.key === key ? 'on' : ''}" data-k="${s.key}" data-size="solo:${s.key}" src="${esc(s.file)}" alt="${esc(s.label)}" draggable="false">`).join('')}
+        </div>
+      </div>` + (isSM(d) ? backBar() : '');
+  }
+
+  function transport(d) {
+    const total = frameCount(d);
+    const ticks = Array.from({ length: total }, (_, i) => `<button data-jump="${i}" class="${i === S.frame ? 'on' : ''}" aria-label="Frame ${i + 1}"></button>`).join('');
+    return `
+      <div class="transport">
+        <button class="tp main" data-act="play" id="playBtn" aria-label="Play or pause">${S.play ? ICON.pause : ICON.play}</button>
+        <div class="ticks${total > 12 ? ' dense' : ''}" id="ticks">${ticks}</div>
+        <span class="fcount"><b id="fnow">${S.frame + 1}</b> / ${total}</span>
+        <i class="sep"></i>
+        <button class="tp" data-act="slower" aria-label="Slower">${ICON.minus}</button>
+        <span class="fps"><b id="fpsNow">${S.fps[d.id]}</b> fps</span>
+        <button class="tp" data-act="faster" aria-label="Faster">${ICON.plus}</button>
+        <i class="sep"></i>
+        <button class="tx" data-act="sheet">${d.kind === 'stopmotion_grid' ? '3 × 3 sheet' : `All ${total} frames`}<kbd>C</kbd></button>
+      </div>`;
+  }
+  const backBar = () => `<div class="transport"><button class="tx" data-act="sheet">${ICON.play}Play animation<kbd>C</kbd></button></div>`;
+
+  function buildGridPlayer(d) {
+    return `<div class="row">${['nb21', 'nb3'].map(k => `
+      <figure class="panel">
+        <figcaption class="lab">${modelLabel(d, k)}</figcaption>
+        <div class="frame" data-size="${k}"><canvas data-cv="${k}"></canvas></div>
+      </figure>`).join('')}</div>` + transport(d);
+  }
+
+  function buildChainPlayer(d) {
+    const showStrip = frameCount(d) <= 10;
+    return `<div class="row">${['nb21', 'nb3'].map(k => `
+      <figure class="panel">
+        <figcaption class="lab">${modelLabel(d, k)}</figcaption>
+        <div class="frame player" data-size="${k}">
+          ${d[k].frames.map((f, i) => `<img class="${i === S.frame ? 'on' : ''}" data-f="${i}" src="${esc(f.file)}" alt="${MODELS[k].label} frame ${i + 1}" draggable="false">`).join('')}
+        </div>
+        ${showStrip ? `<div class="strip" style="--tint:${MODELS[k].tint}">
+          ${d[k].frames.map((f, i) => `<button data-jump="${i}" class="${i === S.frame ? 'on' : ''}" aria-label="Frame ${i + 1}"><img src="${esc(f.th)}" alt="" draggable="false"></button>`).join('')}
+        </div>` : ''}
+      </figure>`).join('')}</div>` + transport(d);
+  }
+
+  function buildFrames(d) {
+    const n = frameCount(d);
+    if (n > 10) {
+      return `<div class="row">${['nb21', 'nb3'].map(k => `
+        <div class="frow">
+          <div class="lab">${modelLabel(d, k)}</div>
+          <div class="fgrid">
+            ${d[k].frames.map((f, i) => `<div class="frame zoom" data-size="${k}" data-jump="${i}">${img(f.th, `${MODELS[k].label} frame ${i + 1}`)}<span class="fno">${i + 1}</span></div>`).join('')}
+          </div>
+        </div>`).join('')}</div>` + backBar();
+    }
+    return ['nb21', 'nb3'].map(k => `
+      <div class="frow">
+        <div class="lab">${modelLabel(d, k)}</div>
+        <div class="row tight">
+          ${d[k].frames.map((f, i) => `<div class="frame zoom" data-size="${k}" data-jump="${i}">${img(f.file, `${MODELS[k].label} frame ${i + 1}`)}<span class="fno">${i + 1}</span></div>`).join('')}
+        </div>
+      </div>`).join('') + backBar();
+  }
+
+  // ── Render & layout ──────────────────────────────────────────
+  function measure() {
+    return { W: fit.clientWidth, H: fit.clientHeight, R: parseFloat(getComputedStyle(document.documentElement).fontSize) };
+  }
+
+  function render(o = {}) {
+    const d = cur(), v = viewOf(d);
+    if (o.enter) {
+      $('#num').textContent = pad2(d.n);
+      $('#title').textContent = d.title;
+      $('#theme').textContent = d.theme;
+      $('#cat').textContent = d.cat;
+      $('#asp').textContent = d.aspect;
+      $('#ptext').textContent = d.prompt;
+      $('#tests').innerHTML = d.tests ? `<b>What it tests</b>${esc(d.tests)}` : '';
+      $('#tests').style.display = d.tests ? '' : 'none';
+      const head = $('#head');
+      head.classList.remove('swap'); void head.offsetWidth; head.classList.add('swap');
+    }
+    syncRail();
+    const { W, H, R } = measure();
+    const lay = computeLayout(v, W, H, R, d, { pair: curPair(d) });
+    lastLayout = { id: d.id, view: v, type: lay.type };
+    const body = v === 'side' ? buildSide(d, lay)
+      : v === 'wipe' ? buildWipe(d)
+      : v === 'solo' ? buildSolo(d)
+      : v === 'smgrid' ? buildGridPlayer(d)
+      : v === 'smchain' ? buildChainPlayer(d)
+      : buildFrames(d);
+    fit.innerHTML = `<div class="view${o.enter ? ' enter' : ''}" style="--dx:${o.dir || 0}">${body}</div>`;
+    applyLayout(lay);
+    if (v === 'wipe') {
+      if (o.wipeIntro) {
+        applyWipe(100, false);
+        requestAnimationFrame(() => requestAnimationFrame(() => applyWipe(50, true)));
+      } else applyWipe(S.wipe, false);
+    }
+    if (v === 'smgrid' || v === 'smchain') { showFrame(S.frame); startTimer(); } else stopTimer();
+  }
+
+  function applyLayout(lay) {
+    const dpr = window.devicePixelRatio || 1;
+    $$('[data-size]', fit).forEach(el => {
+      const sz = lay.sizes[el.dataset.size];
+      if (!sz) return;
+      el.style.width = sz.w + 'px';
+      el.style.height = sz.h + 'px';
+      const host = el.parentElement;
+      if (host.classList.contains('panel') || host.classList.contains('wrap')) host.style.width = sz.w + 'px';
+      const cv = el.firstElementChild;
+      if (cv && cv.tagName === 'CANVAS') { cv.width = Math.round(sz.w * dpr); cv.height = Math.round(sz.h * dpr); }
+    });
+    $$('[data-width="used"]', fit).forEach(el => { el.style.width = Math.floor(lay.used.w) + 'px'; });
+    if (lay.type === 'smgrid') drawSprites();
+  }
+
+  function relayout() {
+    const d = cur(), v = viewOf(d);
+    const { W, H, R } = measure();
+    if (W <= 0 || H <= 0) return;
+    const lay = computeLayout(v, W, H, R, d, { pair: curPair(d) });
+    if (!lastLayout || lastLayout.type !== lay.type || lastLayout.view !== v || lastLayout.id !== d.id) render();
+    else applyLayout(lay);
+  }
+
+  function syncRail() {
+    const d = cur(), v = viewOf(d);
+    $('#pos').textContent = pad2(S.i + 1);
+    $('#chap').textContent = CHAPTERS.find(c => c.round === d.round).name;
+    $('#prev').disabled = S.i === 0;
+    $('#next').disabled = S.i === DATA.length - 1;
+    $('#bPrompt').classList.toggle('on', S.prompt);
+    $('#bWipe').classList.toggle('on', v === 'wipe');
+    $('#bWipe').disabled = v === 'smgrid' || v === 'smchain' || v === 'frames';
+    $('#bGrid').classList.toggle('on', S.grid);
+    let before = 0;
+    $$('#prog i').forEach((el, ci) => {
+      const n = DATA.filter(x => x.round === CHAPTERS[ci].round).length;
+      const f = Math.max(0, Math.min(1, (S.i + 1 - before) / n));
+      el.style.setProperty('--f', (f * 100).toFixed(2) + '%');
+      before += n;
+    });
+  }
+
+  function go(i, dir) {
+    i = Math.max(0, Math.min(DATA.length - 1, i));
+    if (i === S.i) return;
+    if (dir === undefined) dir = 0;
+    S.i = i; S.frame = 0; S.play = true;
+    render({ enter: true, dir });
+    try { history.replaceState(null, '', '#' + pad2(cur().n)); } catch (e) { /* file:// may refuse; harmless */ }
+    preload(i + 1); preload(i - 1);
+  }
+
+  // ── Compare tools ────────────────────────────────────────────
+  function applyWipe(p, anim) {
+    S.wipe = p;
+    const c = $('.curtain', fit);
+    if (!c) return;
+    c.classList.toggle('anim', !!anim);
+    const a = $('.a', c), clip = `inset(0 ${(100 - p).toFixed(3)}% 0 0)`;
+    a.style.webkitClipPath = clip; a.style.clipPath = clip;
+    $('.bar', c).style.left = p.toFixed(3) + '%';
+  }
+  function wipeTo(x) {
+    const c = $('.curtain', fit);
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    applyWipe(Math.max(0, Math.min(100, ((x - r.left) / r.width) * 100)), false);
+  }
+  function stopSweep() { if (sweepRaf) { cancelAnimationFrame(sweepRaf); sweepRaf = 0; } }
+  function toggleSweep() {
+    if (sweepRaf) return stopSweep();
+    if (viewOf(cur()) !== 'wipe') return;
+    const AMP = 44, PERIOD = 7000;
+    const phase = Math.asin(Math.max(-1, Math.min(1, (S.wipe - 50) / AMP)));
+    const t0 = performance.now();
+    const step = t => {
+      if (viewOf(cur()) !== 'wipe') { sweepRaf = 0; return; }
+      applyWipe(50 + AMP * Math.sin(phase + ((t - t0) / PERIOD) * 2 * Math.PI), false);
+      sweepRaf = requestAnimationFrame(step);
+    };
+    sweepRaf = requestAnimationFrame(step);
+  }
+  function toggleWipe() {
+    const v = viewOf(cur());
+    if (v === 'smgrid' || v === 'smchain' || v === 'frames') return;
+    stopSweep();
+    if (S.mode === 'wipe') { S.mode = 'side'; render(); }
+    else { S.mode = 'wipe'; S.wipe = 50; render({ wipeIntro: true }); }
+  }
+  function setPair(id) {
+    if (viewOf(cur()) !== 'wipe') return;
+    if (!pairs(cur()).some(p => p.id === id)) return;
+    S.pair = id;
+    render();
+  }
+
+  function enterSolo(key) {
+    stopSweep();
+    if (S.mode !== 'solo') S.prev = S.mode;
+    S.mode = 'solo'; S.solo = key;
+    if (MODELS[key]) S.lastModel = key;
+    render();
+  }
+  function setSolo(key) {
+    const d = cur();
+    if (!sources(d).some(s => s.key === key)) return;
+    S.solo = key;
+    if (MODELS[key]) S.lastModel = key;
+    $$('.solobox img', fit).forEach(im => im.classList.toggle('on', im.dataset.k === key));
+    $('#soloLab').innerHTML = soloTabs(d);
+  }
+  function exitSolo() { S.mode = S.prev === 'wipe' ? 'wipe' : 'side'; render(); }
+
+  // Space: the slide's primary action.
+  function primary() {
+    const d = cur(), v = viewOf(d);
+    if (v === 'smgrid' || v === 'smchain') return togglePlay();
+    if (v === 'frames') return toggleSheet();
+    if (v === 'wipe') { stopSweep(); return applyWipe(S.wipe > 50 ? 0 : 100, true); }
+    if (v === 'solo') return setSolo(soloKey(d) === 'nb21' ? 'nb3' : 'nb21');
+    enterSolo('nb21');
+  }
+  function back() {
+    if (S.prompt) return togglePrompt(false);
+    const v = viewOf(cur());
+    if (v === 'solo') return exitSolo();
+    if (v === 'wipe') return toggleWipe();
+    if (v === 'frames' || (isSM(cur()) && S.sheet[cur().id])) return toggleSheet();
+  }
+
+  // ── Stop-motion ──────────────────────────────────────────────
+  function drawSprites() {
+    const d = cur();
+    if (viewOf(d) !== 'smgrid') return;
+    $$('canvas[data-cv]', fit).forEach(cv => {
+      const sheet = getImg(d[cv.dataset.cv].file, drawSprites);
+      if (!sheet.complete || !sheet.naturalWidth) return;
+      const cw = sheet.naturalWidth / 3, ch = sheet.naturalHeight / 3;
+      const ix = cw * 0.012, iy = ch * 0.012;   // trim the seam between cells
+      const col = S.frame % 3, rowi = Math.floor(S.frame / 3);
+      const ctx = cv.getContext('2d');
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(sheet, col * cw + ix, rowi * ch + iy, cw - 2 * ix, ch - 2 * iy, 0, 0, cv.width, cv.height);
+    });
+  }
+  function showFrame(f) {
+    const d = cur(), v = viewOf(d);
+    S.frame = f;
+    if (v === 'smgrid') drawSprites();
+    else if (v === 'smchain') {
+      $$('.player img', fit).forEach(im => im.classList.toggle('on', +im.dataset.f === f));
+      $$('.strip button', fit).forEach(b => b.classList.toggle('on', +b.dataset.jump === f));
+    }
+    $$('#ticks button', fit).forEach((b, i) => b.classList.toggle('on', i === f));
+    const now = $('#fnow', fit); if (now) now.textContent = f + 1;
+  }
+  function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+  function startTimer() {
+    stopTimer();
+    const d = cur(), v = viewOf(d);
+    if (v !== 'smgrid' && v !== 'smchain') return;
+    const total = frameCount(d);
+    timer = setInterval(() => { if (S.play && !S.grid && !S.help) showFrame((S.frame + 1) % total); }, 1000 / S.fps[d.id]);
+  }
+  function syncPlay() { const b = $('#playBtn', fit); if (b) b.innerHTML = S.play ? ICON.pause : ICON.play; }
+  function togglePlay() { S.play = !S.play; syncPlay(); if (S.play) startTimer(); }
+  function stepFrame(n) {
+    const d = cur(), v = viewOf(d);
+    if (v !== 'smgrid' && v !== 'smchain') return;
+    const total = frameCount(d);
+    S.play = false; syncPlay();
+    showFrame((S.frame + n + total) % total);
+  }
+  function jumpFrame(f) {
+    const d = cur(), v = viewOf(d);
+    if (v === 'frames') { S.sheet[d.id] = false; S.play = false; S.frame = f; return render(); }
+    if (v !== 'smgrid' && v !== 'smchain') return;
+    S.play = false; syncPlay(); showFrame(f);
+  }
+  function changeFps(n) {
+    const d = cur(), v = viewOf(d);
+    if (v !== 'smgrid' && v !== 'smchain') return;
+    S.fps[d.id] = Math.max(1, Math.min(15, S.fps[d.id] + n));
+    const el = $('#fpsNow', fit); if (el) el.textContent = S.fps[d.id];
+    startTimer();
+  }
+  function toggleSheet() {
+    const d = cur();
+    if (!isSM(d)) return;
+    stopSweep();
+    S.sheet[d.id] = !S.sheet[d.id];
+    if (!S.sheet[d.id]) S.play = true;
+    render();
+  }
+
+  // ── Overlays ─────────────────────────────────────────────────
+  function togglePrompt(on) {
+    S.prompt = on === undefined ? !S.prompt : on;
+    $('#sheet').classList.toggle('open', S.prompt);
+    syncRail();
+  }
+  function toggleHelp(on) {
+    S.help = on === undefined ? !S.help : on;
+    $('#help').classList.toggle('open', S.help);
+  }
+
+  let gbuf = '', gbufTimer = 0;
+  function buildGrid() {
+    $('#gridIn').innerHTML = CHAPTERS.map((c, ci) => {
+      const items = DATA.map((d, i) => ({ d, i })).filter(x => x.d.round === c.round);
+      const hint = ci === 0 ? `<span class="hint"><span class="buf" id="gbuf"></span>Type a number to jump<kbd>Esc</kbd></span>` : '';
+      return `<section>
+        <h2>${esc(c.name)}<i>${items.length}</i>${hint}</h2>
+        <div class="cards">${items.map(({ d, i }) => {
+          const m = d.nb3.frames ? d.nb3.frames[d.nb3.frames.length - 1] : d.nb3;
+          return `<button class="card" data-go="${i}" aria-label="${esc(pad2(d.n) + ' ' + d.title)}">
+            <span class="th"><img src="${esc(m.th)}" alt="" decoding="async" draggable="false"><span class="no">${pad2(d.n)}</span>${isSM(d) ? `<span class="pl">${ICON.play}</span>` : ''}</span>
+            <span class="ct">${esc(d.title)}</span>
+          </button>`;
+        }).join('')}</div>
+      </section>`;
+    }).join('');
+  }
+  function gridSelect(i) {
+    S.gsel = Math.max(0, Math.min(DATA.length - 1, i));
+    $$('.card').forEach(c => {
+      const on = +c.dataset.go === S.gsel;
+      c.classList.toggle('sel', on);
+      c.classList.toggle('cur', +c.dataset.go === S.i);
+      if (on && S.grid) c.scrollIntoView({ block: 'nearest' });
+    });
+  }
+  function toggleGrid(on) {
+    S.grid = on === undefined ? !S.grid : on;
+    gbuf = ''; clearTimeout(gbufTimer); $('#gbuf').textContent = '';
+    $('#grid').classList.toggle('open', S.grid);
+    if (S.grid) gridSelect(S.i);
+    syncRail();
+  }
+  function jumpToNumber(n) {
+    const i = DATA.findIndex(d => d.n === n);
+    gbuf = ''; $('#gbuf').textContent = '';
+    if (i < 0) return;
+    toggleGrid(false);
+    go(i);
+  }
+  function gridKey(e) {
+    const k = e.key;
+    if (k === 'Escape' || k === 'g' || k === 'G' || k === 'Backspace') toggleGrid(false);
+    else if (k === 'ArrowRight') gridSelect(S.gsel + 1);
+    else if (k === 'ArrowLeft') gridSelect(S.gsel - 1);
+    else if (k === 'ArrowDown') { if (S.gsel + 9 < DATA.length) gridSelect(S.gsel + 9); }
+    else if (k === 'ArrowUp') { if (S.gsel - 9 >= 0) gridSelect(S.gsel - 9); }
+    else if (k === 'Enter' || k === ' ') { const i = S.gsel; toggleGrid(false); go(i); }
+    else if (/^\d$/.test(k)) {
+      gbuf += k; $('#gbuf').textContent = '#' + gbuf;
+      clearTimeout(gbufTimer);
+      if (gbuf.length >= 2) jumpToNumber(+gbuf);
+      else gbufTimer = setTimeout(() => jumpToNumber(+gbuf), 900);
+    } else return;
+    e.preventDefault();
+  }
+
+  function toggleFullscreen() {
+    const el = document.documentElement;
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    } else {
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (!req) return;
+      Promise.resolve(req.call(el)).then(() => {
+        // Keep Esc for the deck while fullscreen where the browser allows it.
+        if (navigator.keyboard && navigator.keyboard.lock) navigator.keyboard.lock(['Escape']).catch(() => {});
+      }).catch(() => {});
+    }
+  }
+
+  // ── Input ────────────────────────────────────────────────────
+  function act(name) {
+    switch (name) {
+      case 'prev': return go(S.i - 1, -1);
+      case 'next': return go(S.i + 1, 1);
+      case 'prompt': return togglePrompt();
+      case 'wipe': return toggleWipe();
+      case 'grid': return toggleGrid();
+      case 'grid-close': return toggleGrid(false);
+      case 'help': return toggleHelp();
+      case 'play': return togglePlay();
+      case 'slower': return changeFps(-1);
+      case 'faster': return changeFps(1);
+      case 'sheet': return toggleSheet();
+      case 'unsolo': return exitSolo();
+    }
+  }
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (btn) btn.blur();
+    const t = e.target.closest('[data-go],[data-pair],[data-jump],[data-solo],[data-act]');
+    if (!t) return;
+    const ds = t.dataset;
+    if (ds.go !== undefined) { toggleGrid(false); go(+ds.go); }
+    else if (ds.pair) setPair(ds.pair);
+    else if (ds.jump !== undefined) jumpFrame(+ds.jump);
+    else if (ds.solo) { if (viewOf(cur()) === 'solo') setSolo(ds.solo); else enterSolo(ds.solo); }
+    else act(ds.act);
+  });
+
+  fit.addEventListener('pointerdown', e => {
+    const c = e.target.closest('.curtain');
+    if (!c || e.button > 0) return;
+    e.preventDefault();
+    stopSweep();
+    drag = c;
+    try { c.setPointerCapture(e.pointerId); } catch (err) { /* synthetic pointers */ }
+    wipeTo(e.clientX);
+  });
+  fit.addEventListener('pointermove', e => { if (drag) wipeTo(e.clientX); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => fit.addEventListener(ev, () => { drag = null; }));
+
+  window.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (S.help) { toggleHelp(false); e.preventDefault(); return; }
+    if (S.grid) return gridKey(e);
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    switch (k) {
+      case 'ArrowRight': case 'PageDown': go(S.i + 1, 1); break;
+      case 'ArrowLeft': case 'PageUp': go(S.i - 1, -1); break;
+      case 'Home': go(0, -1); break;
+      case 'End': go(DATA.length - 1, 1); break;
+      case ' ': primary(); break;
+      case 'Escape': case 'Backspace': back(); break;
+      case 'w': toggleWipe(); break;
+      case 'a': toggleSweep(); break;
+      case '1': case '2': case '3': { const p = pairs(cur())[+k - 1]; if (p) setPair(p.id); break; }
+      case 'o': { const d = cur(); if (viewOf(d) === 'solo') setSolo(soloKey(d).startsWith('in') ? S.lastModel : 'in0'); break; }
+      case 'p': togglePrompt(); break;
+      case 'g': toggleGrid(true); break;
+      case 'h': document.body.classList.toggle('clean'); break;
+      case 't': document.body.classList.toggle('notitle'); break;
+      case 'm': document.body.classList.toggle('nometa'); break;
+      case 'f': toggleFullscreen(); break;
+      case 'c': toggleSheet(); break;
+      case ',': case '<': stepFrame(-1); break;
+      case '.': case '>': stepFrame(1); break;
+      case '-': case '_': changeFps(-1); break;
+      case '=': case '+': changeFps(1); break;
+      case '?': case '/': toggleHelp(true); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+
+  // Clean feed also hides an idle cursor.
+  let idleTimer = 0;
+  window.addEventListener('pointermove', () => {
+    document.body.classList.remove('idle');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => document.body.classList.add('idle'), 1800);
+  });
+
+  // ── Boot ─────────────────────────────────────────────────────
+  $('#prev').innerHTML = ICON.left;
+  $('#next').innerHTML = ICON.right;
+  $('#gridIcon').innerHTML = ICON.grid;
+  $('#sheetClose').innerHTML = ICON.close;
+  $('#total').textContent = DATA.length;
+  $('#prog').innerHTML = CHAPTERS.map(c => `<i style="flex:${DATA.filter(d => d.round === c.round).length}"></i>`).join('');
+  buildGrid();
+
+  const wanted = (location.hash.match(/\d+/) || [])[0];
+  if (wanted) { const i = DATA.findIndex(d => d.n === +wanted); if (i >= 0) S.i = i; }
+  render({ enter: true });
+  preload(S.i + 1); preload(S.i - 1);
+
+  let rz = 0;
+  new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(relayout); }).observe(fit);
+
+  Object.assign(globalThis.__NB, { S, render, go, act, viewOf });
+})();
+</script>
+</body>
+</html>

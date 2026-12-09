@@ -1,0 +1,711 @@
+{
+  "generated_at": "2026-12-08 14:20:36 MST",
+  "image_size": "1K",
+  "total_experiments": 18,
+  "total_runs": 36,
+  "ok": 36,
+  "errors": 0,
+  "wall_time_sec": 172.7,
+  "runs": [
+    {
+      "exp_id": "25-edit-winter-blizzard",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/25-edit-winter-blizzard-nb21.jpg",
+      "width": 1376,
+      "height": 768,
+      "size_kb": 841.7,
+      "elapsed_sec": 12.99,
+      "usage": {
+        "prompt_tokens": 1208,
+        "candidates_tokens": 1515,
+        "thoughts_tokens": 572,
+        "total_tokens": 3295
+      }
+    },
+    {
+      "exp_id": "25-edit-winter-blizzard",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/25-edit-winter-blizzard-nb3.jpg",
+      "width": 1344,
+      "height": 756,
+      "size_kb": 907.9,
+      "elapsed_sec": 28.49,
+      "usage": {
+        "prompt_tokens": 1208,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 3627,
+        "total_tokens": 5955
+      }
+    },
+    {
+      "exp_id": "26-edit-synth-hardware",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/26-edit-synth-hardware-nb21.jpg",
+      "width": 1376,
+      "height": 768,
+      "size_kb": 722.5,
+      "elapsed_sec": 22.09,
+      "usage": {
+        "prompt_tokens": 1208,
+        "candidates_tokens": 1856,
+        "thoughts_tokens": 697,
+        "total_tokens": 3761
+      }
+    },
+    {
+      "exp_id": "26-edit-synth-hardware",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/26-edit-synth-hardware-nb3.jpg",
+      "width": 1344,
+      "height": 756,
+      "size_kb": 609.3,
+      "elapsed_sec": 14.42,
+      "usage": {
+        "prompt_tokens": 1208,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 2190,
+        "total_tokens": 4518
+      }
+    },
+    {
+      "exp_id": "27-edit-portrait-wardrobe",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/27-edit-portrait-wardrobe-nb21.jpg",
+      "width": 896,
+      "height": 1200,
+      "size_kb": 784.3,
+      "elapsed_sec": 13.64,
+      "usage": {
+        "prompt_tokens": 1212,
+        "candidates_tokens": 1516,
+        "thoughts_tokens": 504,
+        "total_tokens": 3232
+      }
+    },
+    {
+      "exp_id": "27-edit-portrait-wardrobe",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/27-edit-portrait-wardrobe-nb3.jpg",
+      "width": 864,
+      "height": 1152,
+      "size_kb": 733.6,
+      "elapsed_sec": 12.97,
+      "usage": {
+        "prompt_tokens": 1212,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 1999,
+        "total_tokens": 4331
+      }
+    },
+    {
+      "exp_id": "28-multi-ref-composite",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/28-multi-ref-composite-nb21.jpg",
+      "width": 1200,
+      "height": 896,
+      "size_kb": 762.7,
+      "elapsed_sec": 27.02,
+      "usage": {
+        "prompt_tokens": 2348,
+        "candidates_tokens": 1834,
+        "thoughts_tokens": 1061,
+        "total_tokens": 5243
+      }
+    },
+    {
+      "exp_id": "28-multi-ref-composite",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/28-multi-ref-composite-nb3.jpg",
+      "width": 1152,
+      "height": 864,
+      "size_kb": 757.3,
+      "elapsed_sec": 30.19,
+      "usage": {
+        "prompt_tokens": 2348,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 5253,
+        "total_tokens": 8721
+      }
+    },
+    {
+      "exp_id": "29-staging-japandi",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/29-staging-japandi-nb21.jpg",
+      "width": 1376,
+      "height": 768,
+      "size_kb": 704.1,
+      "elapsed_sec": 14.64,
+      "usage": {
+        "prompt_tokens": 1247,
+        "candidates_tokens": 1590,
+        "thoughts_tokens": 526,
+        "total_tokens": 3363
+      }
+    },
+    {
+      "exp_id": "29-staging-japandi",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/29-staging-japandi-nb3.jpg",
+      "width": 1344,
+      "height": 756,
+      "size_kb": 678.4,
+      "elapsed_sec": 18.08,
+      "usage": {
+        "prompt_tokens": 1247,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 2583,
+        "total_tokens": 4950
+      }
+    },
+    {
+      "exp_id": "30-staging-midcentury",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/30-staging-midcentury-nb21.jpg",
+      "width": 1376,
+      "height": 768,
+      "size_kb": 801.6,
+      "elapsed_sec": 15.71,
+      "usage": {
+        "prompt_tokens": 1254,
+        "candidates_tokens": 1634,
+        "thoughts_tokens": 1333,
+        "total_tokens": 4221
+      }
+    },
+    {
+      "exp_id": "30-staging-midcentury",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/30-staging-midcentury-nb3.jpg",
+      "width": 1344,
+      "height": 756,
+      "size_kb": 651.6,
+      "elapsed_sec": 16.23,
+      "usage": {
+        "prompt_tokens": 1254,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 2590,
+        "total_tokens": 4964
+      }
+    },
+    {
+      "exp_id": "31-staging-house-exterior",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/31-staging-house-exterior-nb21.jpg",
+      "width": 1376,
+      "height": 768,
+      "size_kb": 797.4,
+      "elapsed_sec": 16.44,
+      "usage": {
+        "prompt_tokens": 1258,
+        "candidates_tokens": 1607,
+        "thoughts_tokens": 1478,
+        "total_tokens": 4343
+      }
+    },
+    {
+      "exp_id": "31-staging-house-exterior",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/31-staging-house-exterior-nb3.jpg",
+      "width": 1344,
+      "height": 756,
+      "size_kb": 803.8,
+      "elapsed_sec": 19.03,
+      "usage": {
+        "prompt_tokens": 1258,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 3208,
+        "total_tokens": 5586
+      }
+    },
+    {
+      "exp_id": "32-infographic-llm-token",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/32-infographic-llm-token-nb21.jpg",
+      "width": 896,
+      "height": 1200,
+      "size_kb": 705.2,
+      "elapsed_sec": 28.48,
+      "usage": {
+        "prompt_tokens": 215,
+        "candidates_tokens": 2212,
+        "thoughts_tokens": 2179,
+        "total_tokens": 4606
+      }
+    },
+    {
+      "exp_id": "32-infographic-llm-token",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/32-infographic-llm-token-nb3.jpg",
+      "width": 864,
+      "height": 1152,
+      "size_kb": 557.1,
+      "elapsed_sec": 43.36,
+      "usage": {
+        "prompt_tokens": 215,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 8162,
+        "total_tokens": 9497
+      }
+    },
+    {
+      "exp_id": "33-infographic-coffee-ratios",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/33-infographic-coffee-ratios-nb21.jpg",
+      "width": 1376,
+      "height": 768,
+      "size_kb": 600.3,
+      "elapsed_sec": 40.64,
+      "usage": {
+        "prompt_tokens": 187,
+        "candidates_tokens": 2590,
+        "thoughts_tokens": 3469,
+        "total_tokens": 6246
+      }
+    },
+    {
+      "exp_id": "33-infographic-coffee-ratios",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/33-infographic-coffee-ratios-nb3.jpg",
+      "width": 1344,
+      "height": 756,
+      "size_kb": 527.9,
+      "elapsed_sec": 43.66,
+      "usage": {
+        "prompt_tokens": 187,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 9694,
+        "total_tokens": 11001
+      }
+    },
+    {
+      "exp_id": "34-infographic-kyoto-map",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/34-infographic-kyoto-map-nb21.jpg",
+      "width": 1376,
+      "height": 768,
+      "size_kb": 1098.0,
+      "elapsed_sec": 16.9,
+      "usage": {
+        "prompt_tokens": 192,
+        "candidates_tokens": 1650,
+        "thoughts_tokens": 1457,
+        "total_tokens": 3299
+      }
+    },
+    {
+      "exp_id": "34-infographic-kyoto-map",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/34-infographic-kyoto-map-nb3.jpg",
+      "width": 1344,
+      "height": 756,
+      "size_kb": 916.1,
+      "elapsed_sec": 28.89,
+      "usage": {
+        "prompt_tokens": 192,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 5357,
+        "total_tokens": 6669
+      }
+    },
+    {
+      "exp_id": "35-stopmotion-sprite-grid",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/35-stopmotion-sprite-grid-nb21.jpg",
+      "width": 1024,
+      "height": 1024,
+      "size_kb": 668.2,
+      "elapsed_sec": 30.26,
+      "usage": {
+        "prompt_tokens": 248,
+        "candidates_tokens": 2227,
+        "thoughts_tokens": 1418,
+        "total_tokens": 3893
+      }
+    },
+    {
+      "exp_id": "35-stopmotion-sprite-grid",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/35-stopmotion-sprite-grid-nb3.jpg",
+      "width": 1024,
+      "height": 1024,
+      "size_kb": 806.9,
+      "elapsed_sec": 23.07,
+      "usage": {
+        "prompt_tokens": 248,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 3956,
+        "total_tokens": 5324
+      }
+    },
+    {
+      "exp_id": "36-stopmotion-chained",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "file": "images/36-stopmotion-30-nb21-f30.jpg",
+      "frames": [
+        "bases/base-stopmotion-f1.jpg",
+        "images/36-stopmotion-30-nb21-f02.jpg",
+        "images/36-stopmotion-30-nb21-f03.jpg",
+        "images/36-stopmotion-30-nb21-f04.jpg",
+        "images/36-stopmotion-30-nb21-f05.jpg",
+        "images/36-stopmotion-30-nb21-f06.jpg",
+        "images/36-stopmotion-30-nb21-f07.jpg",
+        "images/36-stopmotion-30-nb21-f08.jpg",
+        "images/36-stopmotion-30-nb21-f09.jpg",
+        "images/36-stopmotion-30-nb21-f10.jpg",
+        "images/36-stopmotion-30-nb21-f11.jpg",
+        "images/36-stopmotion-30-nb21-f12.jpg",
+        "images/36-stopmotion-30-nb21-f13.jpg",
+        "images/36-stopmotion-30-nb21-f14.jpg",
+        "images/36-stopmotion-30-nb21-f15.jpg",
+        "images/36-stopmotion-30-nb21-f16.jpg",
+        "images/36-stopmotion-30-nb21-f17.jpg",
+        "images/36-stopmotion-30-nb21-f18.jpg",
+        "images/36-stopmotion-30-nb21-f19.jpg",
+        "images/36-stopmotion-30-nb21-f20.jpg",
+        "images/36-stopmotion-30-nb21-f21.jpg",
+        "images/36-stopmotion-30-nb21-f22.jpg",
+        "images/36-stopmotion-30-nb21-f23.jpg",
+        "images/36-stopmotion-30-nb21-f24.jpg",
+        "images/36-stopmotion-30-nb21-f25.jpg",
+        "images/36-stopmotion-30-nb21-f26.jpg",
+        "images/36-stopmotion-30-nb21-f27.jpg",
+        "images/36-stopmotion-30-nb21-f28.jpg",
+        "images/36-stopmotion-30-nb21-f29.jpg",
+        "images/36-stopmotion-30-nb21-f30.jpg"
+      ],
+      "width": 1200,
+      "height": 896,
+      "size_kb": 2226.4,
+      "elapsed_sec": 461.2,
+      "usage": {}
+    },
+    {
+      "exp_id": "36-stopmotion-chained",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "file": "images/36-stopmotion-30-nb3-f30.jpg",
+      "frames": [
+        "bases/base-stopmotion-f1.jpg",
+        "images/36-stopmotion-30-nb3-f02.jpg",
+        "images/36-stopmotion-30-nb3-f03.jpg",
+        "images/36-stopmotion-30-nb3-f04.jpg",
+        "images/36-stopmotion-30-nb3-f05.jpg",
+        "images/36-stopmotion-30-nb3-f06.jpg",
+        "images/36-stopmotion-30-nb3-f07.jpg",
+        "images/36-stopmotion-30-nb3-f08.jpg",
+        "images/36-stopmotion-30-nb3-f09.jpg",
+        "images/36-stopmotion-30-nb3-f10.jpg",
+        "images/36-stopmotion-30-nb3-f11.jpg",
+        "images/36-stopmotion-30-nb3-f12.jpg",
+        "images/36-stopmotion-30-nb3-f13.jpg",
+        "images/36-stopmotion-30-nb3-f14.jpg",
+        "images/36-stopmotion-30-nb3-f15.jpg",
+        "images/36-stopmotion-30-nb3-f16.jpg",
+        "images/36-stopmotion-30-nb3-f17.jpg",
+        "images/36-stopmotion-30-nb3-f18.jpg",
+        "images/36-stopmotion-30-nb3-f19.jpg",
+        "images/36-stopmotion-30-nb3-f20.jpg",
+        "images/36-stopmotion-30-nb3-f21.jpg",
+        "images/36-stopmotion-30-nb3-f22.jpg",
+        "images/36-stopmotion-30-nb3-f23.jpg",
+        "images/36-stopmotion-30-nb3-f24.jpg",
+        "images/36-stopmotion-30-nb3-f25.jpg",
+        "images/36-stopmotion-30-nb3-f26.jpg",
+        "images/36-stopmotion-30-nb3-f27.jpg",
+        "images/36-stopmotion-30-nb3-f28.jpg",
+        "images/36-stopmotion-30-nb3-f29.jpg",
+        "images/36-stopmotion-30-nb3-f30.jpg"
+      ],
+      "width": 1152,
+      "height": 864,
+      "size_kb": 3404.7,
+      "elapsed_sec": 532.3,
+      "usage": {}
+    },
+    {
+      "exp_id": "37-sketch-to-render",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/37-sketch-to-render-nb21.jpg",
+      "width": 1376,
+      "height": 768,
+      "size_kb": 573.0,
+      "elapsed_sec": 15.86,
+      "usage": {
+        "prompt_tokens": 1245,
+        "candidates_tokens": 1516,
+        "thoughts_tokens": 1255,
+        "total_tokens": 4016
+      }
+    },
+    {
+      "exp_id": "37-sketch-to-render",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/37-sketch-to-render-nb3.jpg",
+      "width": 1344,
+      "height": 756,
+      "size_kb": 576.3,
+      "elapsed_sec": 28.06,
+      "usage": {
+        "prompt_tokens": 1245,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 4453,
+        "total_tokens": 6818
+      }
+    },
+    {
+      "exp_id": "38-character-turnaround",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/38-character-turnaround-nb21.jpg",
+      "width": 1376,
+      "height": 768,
+      "size_kb": 720.1,
+      "elapsed_sec": 31.11,
+      "usage": {
+        "prompt_tokens": 169,
+        "candidates_tokens": 2099,
+        "thoughts_tokens": 1676,
+        "total_tokens": 3944
+      }
+    },
+    {
+      "exp_id": "38-character-turnaround",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/38-character-turnaround-nb3.jpg",
+      "width": 1344,
+      "height": 756,
+      "size_kb": 722.2,
+      "elapsed_sec": 18.26,
+      "usage": {
+        "prompt_tokens": 169,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 3020,
+        "total_tokens": 4309
+      }
+    },
+    {
+      "exp_id": "39-camera-orbit-180",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/39-camera-orbit-180-nb21.jpg",
+      "width": 1024,
+      "height": 1024,
+      "size_kb": 682.3,
+      "elapsed_sec": 17.41,
+      "usage": {
+        "prompt_tokens": 1240,
+        "candidates_tokens": 1516,
+        "thoughts_tokens": 1542,
+        "total_tokens": 4298
+      }
+    },
+    {
+      "exp_id": "39-camera-orbit-180",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/39-camera-orbit-180-nb3.jpg",
+      "width": 1024,
+      "height": 1024,
+      "size_kb": 692.8,
+      "elapsed_sec": 19.68,
+      "usage": {
+        "prompt_tokens": 1240,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 3497,
+        "total_tokens": 5857
+      }
+    },
+    {
+      "exp_id": "40-3dprint-exploded",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/40-3dprint-exploded-nb21.jpg",
+      "width": 1376,
+      "height": 768,
+      "size_kb": 565.7,
+      "elapsed_sec": 17.85,
+      "usage": {
+        "prompt_tokens": 172,
+        "candidates_tokens": 1581,
+        "thoughts_tokens": 1887,
+        "total_tokens": 3640
+      }
+    },
+    {
+      "exp_id": "40-3dprint-exploded",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/40-3dprint-exploded-nb3.jpg",
+      "width": 1344,
+      "height": 756,
+      "size_kb": 516.4,
+      "elapsed_sec": 28.3,
+      "usage": {
+        "prompt_tokens": 172,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 4974,
+        "total_tokens": 6266
+      }
+    },
+    {
+      "exp_id": "41-photo-restoration",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/41-photo-restoration-nb21.jpg",
+      "width": 896,
+      "height": 1200,
+      "size_kb": 874.9,
+      "elapsed_sec": 16.35,
+      "usage": {
+        "prompt_tokens": 1247,
+        "candidates_tokens": 1624,
+        "thoughts_tokens": 1166,
+        "total_tokens": 4037
+      }
+    },
+    {
+      "exp_id": "41-photo-restoration",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/41-photo-restoration-nb3.jpg",
+      "width": 864,
+      "height": 1152,
+      "size_kb": 783.9,
+      "elapsed_sec": 19.81,
+      "usage": {
+        "prompt_tokens": 1247,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 3249,
+        "total_tokens": 5616
+      }
+    },
+    {
+      "exp_id": "42-style-transfer-ukiyoe",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/42-style-transfer-ukiyoe-nb21.jpg",
+      "width": 1200,
+      "height": 896,
+      "size_kb": 1010.7,
+      "elapsed_sec": 10.85,
+      "usage": {
+        "prompt_tokens": 1279,
+        "candidates_tokens": 1639,
+        "thoughts_tokens": 254,
+        "total_tokens": 3172
+      }
+    },
+    {
+      "exp_id": "42-style-transfer-ukiyoe",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/42-style-transfer-ukiyoe-nb3.jpg",
+      "width": 1152,
+      "height": 864,
+      "size_kb": 1078.2,
+      "elapsed_sec": 26.81,
+      "usage": {
+        "prompt_tokens": 1279,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 3590,
+        "total_tokens": 5989
+      }
+    }
+  ]
+}

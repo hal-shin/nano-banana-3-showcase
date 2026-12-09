@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nano Banana 3 — Interactive Benchmarks &amp; 3D Relighting Demos · Hal Shin</title>
+  <style>
+    :root {
+      --bg: #08090c;
+      --card: #11131a;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hi: rgba(255, 255, 255, 0.22);
+      --text: #f3f5f8;
+      --muted: #98a2b3;
+      --dim: #667085;
+      --c21: #f59e0b;
+      --c3: #38bdf8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: radial-gradient(110% 70% at 50% -10%, rgba(56, 189, 248, 0.11), transparent 60%), var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+    header {
+      margin-bottom: 36px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font: 700 11.5px/1 var(--mono);
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--c3);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 11px; border-radius: 99px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 4.2vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+    .lead {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.55;
+      max-width: 66ch;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hi);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .card.featured { grid-column: span 12; }
+    .card.half { grid-column: span 6; }
+    @media (max-width: 820px) {
+      .card.half { grid-column: span 12; }
+    }
+
+    .featured-media {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      background: #060709;
+      aspect-ratio: 24 / 7;
+      overflow: hidden;
+    }
+    @media (max-width: 680px) {
+      .featured-media { grid-template-columns: repeat(2, 1fr); aspect-ratio: 16 / 9; }
+    }
+    .featured-media img, .half-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.4s ease;
+    }
+    .card:hover .featured-media img,
+    .card:hover .half-media img { transform: scale(1.03); }
+
+    .half-media {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 2px;
+      background: #060709;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+    .half-media .sub-stack {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 2px;
+      min-height: 0;
+    }
+
+    .body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .card-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .tag {
+      font: 700 11px/1 var(--mono);
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .tag.warm { color: var(--c21); }
+    .tag.cool { color: var(--c3); }
+    .card h2 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .quick-links {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-top: 6px;
+    }
+    .pill {
+      font-size: 12px; font-weight: 600;
+      padding: 6px 11px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .pill:hover {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--c3);
+    }
+    .cta-row {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13.5px; font-weight: 700; color: var(--c3);
+    }
+
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      font-size: 13px; color: var(--dim);
+    }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Nano Banana 3 · Live Interactive Demos</div>
+      <h1>Nano Banana 2.1 vs. 3 &amp; Adaptive 3D Relighting</h1>
+      <p class="lead">
+        Explore all 42 side-by-side image generation &amp; editing experiments — plus two real-time 60fps WebGL2 3D relighting studios built from single everyday photos using Nano Banana 3's pixel-aligned albedo, 3D normal, depth, and reflectivity passes.
+      </p>
+    </header>
+
+    <main class="grid">
+      <div class="card featured">
+        <a href="./compare/" aria-label="Open 42-Experiment Slide Deck">
+          <div class="featured-media">
+            <img src="./compare/thumbs/images__32-infographic-llm-token-nb3.jpg" alt="LLM Infographic" />
+            <img src="./compare/thumbs/images__31-staging-house-exterior-nb3.jpg" alt="House Remodel" />
+            <img src="./compare/thumbs/images__35-stopmotion-sprite-grid-nb3.jpg" alt="Claymation Stop-Motion" />
+            <img src="./compare/thumbs/images__39-camera-orbit-180-nb3.jpg" alt="180 Camera Orbit" />
+          </div>
+        </a>
+        <div class="body">
+          <div class="card-top">
+            <span class="tag warm">42 Experiments · 1K API Run · Keyboard Slide Deck</span>
+            <span class="tag">← / → · W wipe · P prompt · G overview</span>
+          </div>
+          <h2><a href="./compare/">Nano Banana 2.1 vs. Nano Banana 3 — Full Comparison Deck</a></h2>
+          <p>
+            Identical prompts sent to both <code>gemini-nano-banana-2.1</code> and <code>gemini-nano-banana-3</code> across 18 creative workflows (surgical editing, room &amp; house staging, infographics, live 9-frame &amp; 30-frame stop-motion animations, sketch-to-render, 180° camera orbit, vintage restoration) and 24 core visual benchmarks.
+          </p>
+          <div class="quick-links">
+            <a class="pill" href="./compare/">Open Full Deck (42) →</a>
+            <a class="pill" href="./compare/#35">🐸 #35 9-Frame Claymation Loop</a>
+            <a class="pill" href="./compare/#36">🦋 #36 30-Frame Crane→Butterfly Short</a>
+            <a class="pill" href="./compare/#32">📊 #32 LLM Infographic</a>
+            <a class="pill" href="./compare/#29">🛋 #29 Room Staging</a>
+            <a class="pill" href="./compare/#39">🔭 #39 180° Diorama Orbit</a>
+          </div>
+        </div>
+      </div>
+
+      <a class="card half" href="./adaptive-hotel/">
+        <div class="half-media">
+          <img src="./adaptive-hotel/maps/sunrise.jpg" alt="Hotel Room Adaptive Relighting" />
+          <div class="sub-stack">
+            <img src="./adaptive-hotel/maps/normal.jpg" alt="Hotel 3D Normal Map" />
+            <img src="./adaptive-hotel/maps/depth.jpg" alt="Hotel Depth Map" />
+          </div>
+        </div>
+        <div class="body">
+          <div class="card-top">
+            <span class="tag cool">WebGL2 · 60fps Interactive</span>
+            <span class="tag">5 NB3 Passes</span>
+          </div>
+          <h2>Adaptive 3D Relighting — Hotel Room</h2>
+          <p>
+            Drag up to 4 glowing lamps anywhere in 3D space (scroll wheel pushes lamps deeper behind the TV and beds), cast real-time raymarched shadows, crossfade to NB3's golden morning sunrise, and press <strong>1–8</strong> to inspect the raw albedo, 3D normal, depth, and reflectivity passes.
+          </p>
+          <div class="cta-row">
+            <span>Launch Hotel Relighting Studio →</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="card half" href="./adaptive-dorm/">
+        <div class="half-media">
+          <img src="./adaptive-dorm/maps/night_cozy.jpg" alt="Dorm Room Adaptive Relighting" />
+          <div class="sub-stack">
+            <img src="./adaptive-dorm/maps/normal.jpg" alt="Dorm 3D Normal Map" />
+            <img src="./adaptive-dorm/maps/depth.jpg" alt="Dorm Depth Map" />
+          </div>
+        </div>
+        <div class="body">
+          <div class="card-top">
+            <span class="tag cool">WebGL2 · 60fps Interactive</span>
+            <span class="tag">5 NB3 Passes</span>
+          </div>
+          <h2>Adaptive 3D Relighting — Dorm Room</h2>
+          <p>
+            A heavily backlit Canon RAW dorm room photo "un-baked" by Nano Banana 3 into flat albedo, 3D normals (down to individual radiator ribs &amp; chair holes), depth, reflectivity, and a blue-hour twilight desk-lamp pass — with live 3D doorway occlusion.
+          </p>
+          <div class="cta-row">
+            <span>Launch Dorm Relighting Studio →</span>
+          </div>
+        </div>
+      </a>
+    </main>
+
+    <footer>
+      <span>Created by <a href="https://youtube.com/@halshin" target="_blank" rel="noopener">@halshin</a> · Generated via Google Gemini API (<code>gemini-nano-banana-2.1</code> &amp; <code>gemini-nano-banana-3</code>)</span>
+      <span><a href="https://github.com/hal-shin/nano-banana-3-showcase" target="_blank" rel="noopener">View Source &amp; Raw Maps on GitHub</a></span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,983 @@
+{
+  "generated_at": "2026-12-08 10:51:23 MST",
+  "image_size": "1K",
+  "models": [
+    {
+      "key": "nb21",
+      "id": "gemini-nano-banana-2.1",
+      "label": "Nano Banana 2.1"
+    },
+    {
+      "key": "nb3",
+      "id": "gemini-nano-banana-3",
+      "label": "Nano Banana 3"
+    }
+  ],
+  "total_experiments": 24,
+  "total_runs": 48,
+  "ok": 48,
+  "errors": 0,
+  "wall_time_sec": 136.1,
+  "runs": [
+    {
+      "exp_id": "01-icelandic-fisherman",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/01-icelandic-fisherman-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "size_kb": 819.7,
+      "elapsed_sec": 15.87,
+      "usage": {
+        "prompt_tokens": 96,
+        "candidates_tokens": 1555,
+        "thoughts_tokens": 1151,
+        "total_tokens": 2802
+      },
+      "text": null
+    },
+    {
+      "exp_id": "01-icelandic-fisherman",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/01-icelandic-fisherman-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 864,
+      "height": 1152,
+      "size_kb": 705.7,
+      "elapsed_sec": 7.61,
+      "usage": {
+        "prompt_tokens": 96,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 715,
+        "total_tokens": 1931
+      },
+      "text": null
+    },
+    {
+      "exp_id": "02-swiss-poster",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/02-swiss-poster-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "size_kb": 799.8,
+      "elapsed_sec": 15.46,
+      "usage": {
+        "prompt_tokens": 121,
+        "candidates_tokens": 1502,
+        "thoughts_tokens": 1265,
+        "total_tokens": 2888
+      },
+      "text": null
+    },
+    {
+      "exp_id": "02-swiss-poster",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/02-swiss-poster-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 864,
+      "height": 1152,
+      "size_kb": 562.0,
+      "elapsed_sec": 15.05,
+      "usage": {
+        "prompt_tokens": 121,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 2633,
+        "total_tokens": 3874
+      },
+      "text": null
+    },
+    {
+      "exp_id": "03-youtube-thumbnail",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/03-youtube-thumbnail-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 1376,
+      "height": 768,
+      "size_kb": 637.0,
+      "elapsed_sec": 31.44,
+      "usage": {
+        "prompt_tokens": 110,
+        "candidates_tokens": 1872,
+        "thoughts_tokens": 1460,
+        "total_tokens": 3442
+      },
+      "text": null
+    },
+    {
+      "exp_id": "03-youtube-thumbnail",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/03-youtube-thumbnail-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 1344,
+      "height": 756,
+      "size_kb": 544.5,
+      "elapsed_sec": 43.77,
+      "usage": {
+        "prompt_tokens": 110,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 6466,
+        "total_tokens": 7696
+      },
+      "text": null
+    },
+    {
+      "exp_id": "04-espresso-cutaway",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/04-espresso-cutaway-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 1376,
+      "height": 768,
+      "size_kb": 759.9,
+      "elapsed_sec": 26.56,
+      "usage": {
+        "prompt_tokens": 105,
+        "candidates_tokens": 1939,
+        "thoughts_tokens": 1454,
+        "total_tokens": 3498
+      },
+      "text": null
+    },
+    {
+      "exp_id": "04-espresso-cutaway",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/04-espresso-cutaway-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 1344,
+      "height": 756,
+      "size_kb": 666.6,
+      "elapsed_sec": 17.21,
+      "usage": {
+        "prompt_tokens": 105,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 3054,
+        "total_tokens": 4279
+      },
+      "text": null
+    },
+    {
+      "exp_id": "05-brutalist-library",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/05-brutalist-library-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 1376,
+      "height": 768,
+      "size_kb": 890.4,
+      "elapsed_sec": 13.71,
+      "usage": {
+        "prompt_tokens": 83,
+        "candidates_tokens": 1515,
+        "thoughts_tokens": 987,
+        "total_tokens": 2585
+      },
+      "text": "Here is the architectural photograph of the cantilevered brutalist library in British Columbia at sunrise:"
+    },
+    {
+      "exp_id": "05-brutalist-library",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/05-brutalist-library-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 1344,
+      "height": 756,
+      "size_kb": 887.1,
+      "elapsed_sec": 6.91,
+      "usage": {
+        "prompt_tokens": 83,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 602,
+        "total_tokens": 1805
+      },
+      "text": null
+    },
+    {
+      "exp_id": "06-tonkotsu-ramen",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/06-tonkotsu-ramen-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 1200,
+      "height": 896,
+      "size_kb": 803.9,
+      "elapsed_sec": 12.19,
+      "usage": {
+        "prompt_tokens": 108,
+        "candidates_tokens": 1488,
+        "thoughts_tokens": 884,
+        "total_tokens": 2480
+      },
+      "text": null
+    },
+    {
+      "exp_id": "06-tonkotsu-ramen",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/06-tonkotsu-ramen-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 1152,
+      "height": 864,
+      "size_kb": 678.6,
+      "elapsed_sec": 12.42,
+      "usage": {
+        "prompt_tokens": 108,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 1382,
+        "total_tokens": 2610
+      },
+      "text": null
+    },
+    {
+      "exp_id": "07-steampunk-diorama",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/07-steampunk-diorama-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "size_kb": 678.8,
+      "elapsed_sec": 15.35,
+      "usage": {
+        "prompt_tokens": 92,
+        "candidates_tokens": 1567,
+        "thoughts_tokens": 1190,
+        "total_tokens": 2849
+      },
+      "text": "Here is the intricate 3D diorama of the cozy steampunk watchmaker's workshop, floating against a dark night sky. It captures all the details, from the busy workbench and miniature observatory to the brass storefront and cobblestone street."
+    },
+    {
+      "exp_id": "07-steampunk-diorama",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/07-steampunk-diorama-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "size_kb": 690.1,
+      "elapsed_sec": 11.01,
+      "usage": {
+        "prompt_tokens": 92,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 1377,
+        "total_tokens": 2589
+      },
+      "text": null
+    },
+    {
+      "exp_id": "08-modular-synth",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/08-modular-synth-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 1376,
+      "height": 768,
+      "size_kb": 745.0,
+      "elapsed_sec": 10.26,
+      "usage": {
+        "prompt_tokens": 96,
+        "candidates_tokens": 1520,
+        "thoughts_tokens": 111,
+        "total_tokens": 1727
+      },
+      "text": null
+    },
+    {
+      "exp_id": "08-modular-synth",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/08-modular-synth-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 1344,
+      "height": 756,
+      "size_kb": 697.0,
+      "elapsed_sec": 18.54,
+      "usage": {
+        "prompt_tokens": 96,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 2243,
+        "total_tokens": 3459
+      },
+      "text": null
+    },
+    {
+      "exp_id": "09-seaside-train-anime",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/09-seaside-train-anime-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 1376,
+      "height": 768,
+      "size_kb": 1081.4,
+      "elapsed_sec": 11.28,
+      "usage": {
+        "prompt_tokens": 103,
+        "candidates_tokens": 1524,
+        "thoughts_tokens": 518,
+        "total_tokens": 2145
+      },
+      "text": "Here is a lush, hand-painted watercolor and gouache anime background illustration of the seaside train station, capturing the requested natural, nostalgia-filled atmosphere."
+    },
+    {
+      "exp_id": "09-seaside-train-anime",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/09-seaside-train-anime-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 1344,
+      "height": 756,
+      "size_kb": 985.7,
+      "elapsed_sec": 9.86,
+      "usage": {
+        "prompt_tokens": 103,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 1305,
+        "total_tokens": 2528
+      },
+      "text": null
+    },
+    {
+      "exp_id": "10-astronomer-knight",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/10-astronomer-knight-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "size_kb": 836.3,
+      "elapsed_sec": 12.93,
+      "usage": {
+        "prompt_tokens": 85,
+        "candidates_tokens": 1497,
+        "thoughts_tokens": 919,
+        "total_tokens": 2501
+      },
+      "text": null
+    },
+    {
+      "exp_id": "10-astronomer-knight",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/10-astronomer-knight-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 864,
+      "height": 1152,
+      "size_kb": 826.8,
+      "elapsed_sec": 10.11,
+      "usage": {
+        "prompt_tokens": 85,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 1192,
+        "total_tokens": 2397
+      },
+      "text": null
+    },
+    {
+      "exp_id": "11-neotokyo-alley",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/11-neotokyo-alley-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 1376,
+      "height": 768,
+      "size_kb": 1029.2,
+      "elapsed_sec": 18.37,
+      "usage": {
+        "prompt_tokens": 118,
+        "candidates_tokens": 1538,
+        "thoughts_tokens": 1066,
+        "total_tokens": 2722
+      },
+      "text": "Here is a cinematic, wide-angle 35mm film still of the rain-soaked Neo-Tokyo back-alley night market from your description, captured in rich cyberpunk tones. Let me know if you would like to make any adjustments to this scene!"
+    },
+    {
+      "exp_id": "11-neotokyo-alley",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/11-neotokyo-alley-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 1344,
+      "height": 756,
+      "size_kb": 944.0,
+      "elapsed_sec": 7.56,
+      "usage": {
+        "prompt_tokens": 118,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 778,
+        "total_tokens": 2016
+      },
+      "text": null
+    },
+    {
+      "exp_id": "12-pancake-comic",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/12-pancake-comic-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "size_kb": 898.2,
+      "elapsed_sec": 19.65,
+      "usage": {
+        "prompt_tokens": 145,
+        "candidates_tokens": 1584,
+        "thoughts_tokens": 1929,
+        "total_tokens": 3658
+      },
+      "text": null
+    },
+    {
+      "exp_id": "12-pancake-comic",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/12-pancake-comic-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "size_kb": 962.3,
+      "elapsed_sec": 23.1,
+      "usage": {
+        "prompt_tokens": 145,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 3831,
+        "total_tokens": 5096
+      },
+      "text": null
+    },
+    {
+      "exp_id": "13-spatial-counting",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/13-spatial-counting-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 1376,
+      "height": 768,
+      "size_kb": 515.9,
+      "elapsed_sec": 24.43,
+      "usage": {
+        "prompt_tokens": 104,
+        "candidates_tokens": 1778,
+        "thoughts_tokens": 1011,
+        "total_tokens": 2893
+      },
+      "text": null
+    },
+    {
+      "exp_id": "13-spatial-counting",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/13-spatial-counting-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 1344,
+      "height": 756,
+      "size_kb": 477.7,
+      "elapsed_sec": 30.88,
+      "usage": {
+        "prompt_tokens": 104,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 4273,
+        "total_tokens": 5497
+      },
+      "text": null
+    },
+    {
+      "exp_id": "14-lisbon-sketchbook",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/14-lisbon-sketchbook-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 1200,
+      "height": 896,
+      "size_kb": 917.5,
+      "elapsed_sec": 11.81,
+      "usage": {
+        "prompt_tokens": 115,
+        "candidates_tokens": 1451,
+        "thoughts_tokens": 764,
+        "total_tokens": 2330
+      },
+      "text": null
+    },
+    {
+      "exp_id": "14-lisbon-sketchbook",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/14-lisbon-sketchbook-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 1152,
+      "height": 864,
+      "size_kb": 917.6,
+      "elapsed_sec": 9.2,
+      "usage": {
+        "prompt_tokens": 115,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 1096,
+        "total_tokens": 2331
+      },
+      "text": null
+    },
+    {
+      "exp_id": "15-fintech-ui-dashboard",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/15-fintech-ui-dashboard-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 1376,
+      "height": 768,
+      "size_kb": 514.7,
+      "elapsed_sec": 27.55,
+      "usage": {
+        "prompt_tokens": 143,
+        "candidates_tokens": 2295,
+        "thoughts_tokens": 1366,
+        "total_tokens": 3804
+      },
+      "text": null
+    },
+    {
+      "exp_id": "15-fintech-ui-dashboard",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/15-fintech-ui-dashboard-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 1344,
+      "height": 756,
+      "size_kb": 501.8,
+      "elapsed_sec": 30.47,
+      "usage": {
+        "prompt_tokens": 143,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 5649,
+        "total_tokens": 6912
+      },
+      "text": null
+    },
+    {
+      "exp_id": "16-surreal-ocean-door",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/16-surreal-ocean-door-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "size_kb": 866.2,
+      "elapsed_sec": 12.3,
+      "usage": {
+        "prompt_tokens": 94,
+        "candidates_tokens": 1471,
+        "thoughts_tokens": 811,
+        "total_tokens": 2376
+      },
+      "text": null
+    },
+    {
+      "exp_id": "16-surreal-ocean-door",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/16-surreal-ocean-door-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 864,
+      "height": 1152,
+      "size_kb": 689.0,
+      "elapsed_sec": 8.98,
+      "usage": {
+        "prompt_tokens": 94,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 980,
+        "total_tokens": 2194
+      },
+      "text": null
+    },
+    {
+      "exp_id": "17-papercut-shadowbox",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/17-papercut-shadowbox-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "size_kb": 857.2,
+      "elapsed_sec": 12.74,
+      "usage": {
+        "prompt_tokens": 103,
+        "candidates_tokens": 1511,
+        "thoughts_tokens": 971,
+        "total_tokens": 2585
+      },
+      "text": "Here is the handcrafted multi-layered paper-cut shadowbox diorama you requested, featuring a snowy mountain forest at night inside a natural oak frame:"
+    },
+    {
+      "exp_id": "17-papercut-shadowbox",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/17-papercut-shadowbox-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "size_kb": 772.9,
+      "elapsed_sec": 7.16,
+      "usage": {
+        "prompt_tokens": 103,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 687,
+        "total_tokens": 1910
+      },
+      "text": null
+    },
+    {
+      "exp_id": "18-jellyfish-lithograph",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/18-jellyfish-lithograph-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "size_kb": 933.4,
+      "elapsed_sec": 12.28,
+      "usage": {
+        "prompt_tokens": 99,
+        "candidates_tokens": 1604,
+        "thoughts_tokens": 819,
+        "total_tokens": 2522
+      },
+      "text": null
+    },
+    {
+      "exp_id": "18-jellyfish-lithograph",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/18-jellyfish-lithograph-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 864,
+      "height": 1152,
+      "size_kb": 704.2,
+      "elapsed_sec": 10.61,
+      "usage": {
+        "prompt_tokens": 99,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 1504,
+        "total_tokens": 2723
+      },
+      "text": null
+    },
+    {
+      "exp_id": "19-titan-orbital-elevator",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/19-titan-orbital-elevator-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 1584,
+      "height": 672,
+      "size_kb": 793.0,
+      "elapsed_sec": 13.44,
+      "usage": {
+        "prompt_tokens": 99,
+        "candidates_tokens": 1553,
+        "thoughts_tokens": 931,
+        "total_tokens": 2583
+      },
+      "text": null
+    },
+    {
+      "exp_id": "19-titan-orbital-elevator",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/19-titan-orbital-elevator-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 1493,
+      "height": 640,
+      "size_kb": 643.7,
+      "elapsed_sec": 11.05,
+      "usage": {
+        "prompt_tokens": 99,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 1729,
+        "total_tokens": 2948
+      },
+      "text": null
+    },
+    {
+      "exp_id": "20-risograph-record-shop",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/20-risograph-record-shop-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "size_kb": 1430.0,
+      "elapsed_sec": 14.93,
+      "usage": {
+        "prompt_tokens": 93,
+        "candidates_tokens": 1481,
+        "thoughts_tokens": 335,
+        "total_tokens": 1909
+      },
+      "text": null
+    },
+    {
+      "exp_id": "20-risograph-record-shop",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/20-risograph-record-shop-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 864,
+      "height": 1152,
+      "size_kb": 1303.6,
+      "elapsed_sec": 13.96,
+      "usage": {
+        "prompt_tokens": 93,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 1446,
+        "total_tokens": 2659
+      },
+      "text": null
+    },
+    {
+      "exp_id": "21-red-panda-vinyl-toy",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/21-red-panda-vinyl-toy-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "size_kb": 446.5,
+      "elapsed_sec": 13.4,
+      "usage": {
+        "prompt_tokens": 93,
+        "candidates_tokens": 1429,
+        "thoughts_tokens": 1050,
+        "total_tokens": 2572
+      },
+      "text": null
+    },
+    {
+      "exp_id": "21-red-panda-vinyl-toy",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/21-red-panda-vinyl-toy-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "size_kb": 474.1,
+      "elapsed_sec": 7.9,
+      "usage": {
+        "prompt_tokens": 93,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 652,
+        "total_tokens": 1865
+      },
+      "text": null
+    },
+    {
+      "exp_id": "22-escher-courtyard",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/22-escher-courtyard-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "size_kb": 872.8,
+      "elapsed_sec": 15.91,
+      "usage": {
+        "prompt_tokens": 85,
+        "candidates_tokens": 1556,
+        "thoughts_tokens": 1423,
+        "total_tokens": 3064
+      },
+      "text": "Here is the photograph of the modernist, impossible M.C. Escher-inspired courtyard, showcasing the natural texture of travertine marble, sage-green ceramic tiles, and brushed brass handrails under the crisp Mediterranean afternoon sun. Let me know if you would like to make any adjustments!"
+    },
+    {
+      "exp_id": "22-escher-courtyard",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/22-escher-courtyard-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "size_kb": 918.3,
+      "elapsed_sec": 30.94,
+      "usage": {
+        "prompt_tokens": 85,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 4319,
+        "total_tokens": 5524
+      },
+      "text": null
+    },
+    {
+      "exp_id": "23-surfer-barrel-wave",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/23-surfer-barrel-wave-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 1376,
+      "height": 768,
+      "size_kb": 1105.4,
+      "elapsed_sec": 15.17,
+      "usage": {
+        "prompt_tokens": 91,
+        "candidates_tokens": 1517,
+        "thoughts_tokens": 892,
+        "total_tokens": 2500
+      },
+      "text": null
+    },
+    {
+      "exp_id": "23-surfer-barrel-wave",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/23-surfer-barrel-wave-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 1344,
+      "height": 756,
+      "size_kb": 1048.2,
+      "elapsed_sec": 15.06,
+      "usage": {
+        "prompt_tokens": 91,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 1735,
+        "total_tokens": 2946
+      },
+      "text": null
+    },
+    {
+      "exp_id": "24-matcha-brand-flatlay",
+      "model_key": "nb21",
+      "model_id": "gemini-nano-banana-2.1",
+      "status": "ok",
+      "cached": false,
+      "file": "images/24-matcha-brand-flatlay-nb21.jpg",
+      "mime": "image/jpeg",
+      "width": 1200,
+      "height": 896,
+      "size_kb": 860.1,
+      "elapsed_sec": 18.58,
+      "usage": {
+        "prompt_tokens": 113,
+        "candidates_tokens": 1579,
+        "thoughts_tokens": 1614,
+        "total_tokens": 3306
+      },
+      "text": "Here is the overhead editorial brand-identity photograph you requested, capturing the aesthetic of the specialty Japanese matcha brand \"KIRI MATCHA\" on a warm honed limestone surface."
+    },
+    {
+      "exp_id": "24-matcha-brand-flatlay",
+      "model_key": "nb3",
+      "model_id": "gemini-nano-banana-3",
+      "status": "ok",
+      "cached": false,
+      "file": "images/24-matcha-brand-flatlay-nb3.jpg",
+      "mime": "image/jpeg",
+      "width": 1152,
+      "height": 864,
+      "size_kb": 675.7,
+      "elapsed_sec": 15.02,
+      "usage": {
+        "prompt_tokens": 113,
+        "candidates_tokens": 1120,
+        "thoughts_tokens": 2447,
+        "total_tokens": 3680
+      },
+      "text": null
+    }
+  ]
+}

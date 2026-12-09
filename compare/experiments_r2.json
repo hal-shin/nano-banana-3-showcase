@@ -1,0 +1,349 @@
+[
+  {
+    "id": "25-edit-winter-blizzard",
+    "number": 25,
+    "round": 2,
+    "kind": "edit",
+    "category": "Image Editing",
+    "title": "Relighting & Blizzard Season Swap",
+    "theme": "Global weather + time-of-day transformation while locking existing architecture 1:1",
+    "what_it_tests": "Can the model transform sunrise into a midnight winter blizzard without mutating the building's geometry, cantilevered concrete slab, or window mullions?",
+    "aspect": "16:9",
+    "thinking": "high",
+    "inputs": [
+      {
+        "label": "Source (#05 Library)",
+        "file": "images/05-brutalist-library-nb3.jpg"
+      }
+    ],
+    "prompt": "Edit this exact architectural photograph to transform ONLY the time of day, weather, and season into a deep midnight winter blizzard. Keep the exact cantilevered concrete building geometry, window mullions, interior bookshelves, canyon cliff, and camera angle completely unchanged. Pile thick fresh snow on the concrete roof and pine branches, add wind-blown falling snowflakes illuminated by warm golden interior light glowing brightly through the glass windows into the dark blue-black winter night."
+  },
+  {
+    "id": "26-edit-synth-hardware",
+    "number": 26,
+    "round": 2,
+    "kind": "edit",
+    "category": "Image Editing",
+    "title": "Surgical Hardware Color & OLED Text Edit",
+    "theme": "Micro-localized product retouching (knob color + screen graphic/text) with zero collateral drift",
+    "what_it_tests": "Classic editing failure mode: changing just the knobs and tiny OLED display without re-rolling the chassis, grid buttons, travertine stone, or lighting.",
+    "aspect": "16:9",
+    "thinking": "high",
+    "inputs": [
+      {
+        "label": "Source (#08 Synth)",
+        "file": "images/08-modular-synth-nb3.jpg"
+      }
+    ],
+    "prompt": "Edit this exact product photograph with surgical precision. Change ONLY two things: (1) change the anodized orange rotary knobs to deep brushed emerald-green aluminum, and (2) change the tiny recessed OLED screen to display a crisp cyan square waveform and the text '98 BPM \u00b7 PULSE'. Keep the silver aluminum chassis, every button, legend, camera angle, travertine stone surface, and studio shadows 100% identical."
+  },
+  {
+    "id": "27-edit-portrait-wardrobe",
+    "number": 27,
+    "round": 2,
+    "kind": "edit",
+    "category": "Image Editing",
+    "title": "Identity-Locked Wardrobe & Eyeglasses Edit",
+    "theme": "Portrait editing \u2014 replacing clothing and adding eyewear without changing the person's face or scene",
+    "what_it_tests": "Identity preservation during portrait edits (older models routinely shift the face, age, beard, or background when editing wardrobe).",
+    "aspect": "3:4",
+    "thinking": "high",
+    "inputs": [
+      {
+        "label": "Source (#01 Fisherman)",
+        "file": "images/01-icelandic-fisherman-nb3.jpg"
+      }
+    ],
+    "prompt": "Edit this exact portrait photograph. Keep the man's exact face, skin wrinkles, eyes, silver beard, dark knit beanie, pose, lighting, rain-streaked harbor caf\u00e9 window, and misty dock background completely unchanged. Change ONLY his outfit and accessories: replace the yellow raincoat with a thick charcoal-navy cable-knit wool fisherman's sweater, and add classic round tortoiseshell eyeglasses resting naturally on his nose with faint wet harbor reflections on the lenses."
+  },
+  {
+    "id": "28-multi-ref-composite",
+    "number": 28,
+    "round": 2,
+    "kind": "edit",
+    "category": "Image Editing",
+    "title": "2-Image Scene & Product Compositing",
+    "theme": "Merging two independent reference images into one coherent, lighting-matched photograph",
+    "what_it_tests": "Maintaining both the exact collectible vinyl toy's design and the exact ramen scene while matching warm Izakaya lighting, reflections on the helmet visor, and shallow DOF.",
+    "aspect": "4:3",
+    "thinking": "high",
+    "inputs": [
+      {
+        "label": "Ref 1 (#21 Vinyl Toy)",
+        "file": "images/21-red-panda-vinyl-toy-nb3.jpg"
+      },
+      {
+        "label": "Ref 2 (#06 Ramen)",
+        "file": "images/06-tonkotsu-ramen-nb3.jpg"
+      }
+    ],
+    "prompt": "Composite the exact collectible red-panda astronaut vinyl toy from the first reference image into the tonkotsu ramen scene from the second reference image. Place the vinyl toy sitting upright on the charred cedar counter beside the ramen bowl, angled slightly toward the rising steam as if gazing curiously at the ramen. Preserve the exact toy design (mint spacesuit, bubble helmet, star lantern) and the exact ramen bowl, while naturally matching the warm Izakaya lantern lighting, glossy visor reflections, contact shadow on the wood, and shallow macro depth of field."
+  },
+  {
+    "id": "29-staging-japandi",
+    "number": 29,
+    "round": 2,
+    "kind": "edit",
+    "category": "Room & House Staging",
+    "title": "Empty Room \u2192 Warm Japandi Living Room",
+    "theme": "Virtual interior staging concept A from a single bare room photo",
+    "what_it_tests": "Preserving exact room architecture (window, fireplace alcove, floorboards, perspective) while realistically furnishing with proper scale and daylight shadows.",
+    "aspect": "16:9",
+    "thinking": "high",
+    "inputs": [
+      {
+        "label": "Empty Room Base",
+        "file": "bases/base-empty-room.jpg"
+      }
+    ],
+    "prompt": "Virtually stage this exact empty living room in a serene, magazine-grade Warm Japandi interior style. Keep the exact walls, floor-to-ceiling black window, recessed fireplace, oak hardwood floorboards, and camera perspective completely locked. Add a low cream boucl\u00e9 modular sofa, a sculptural organic solid-walnut coffee table, a textured undyed wool-and-jute rug, an Akari-style pleated rice-paper floor lamp, minimalist travertine ceramics on the fireplace hearth, sheer warm-linen curtains framing the window, and a single sculptural olive tree in a stoneware pot. Natural daylight shadows matching the window direction."
+  },
+  {
+    "id": "30-staging-midcentury",
+    "number": 30,
+    "round": 2,
+    "kind": "edit",
+    "category": "Room & House Staging",
+    "title": "Same Empty Room \u2192 Moody Mid-Century Lounge",
+    "theme": "Virtual interior staging concept B on the exact same room to compare design exploration power",
+    "what_it_tests": "Exploring a totally different design direction (moody maximalist mid-century) while keeping the identical room shell locked.",
+    "aspect": "16:9",
+    "thinking": "high",
+    "inputs": [
+      {
+        "label": "Empty Room Base",
+        "file": "bases/base-empty-room.jpg"
+      }
+    ],
+    "prompt": "Virtually stage this exact empty living room as a rich, cozy Mid-Century Modern collector's lounge. Keep the exact room dimensions, black-framed window, fireplace alcove, oak floorboards, and camera perspective locked. Add a cognac tufted leather sofa, a deep emerald velvet lounge chair, a sleek walnut credenza with a vintage turntable and stacked vinyl records, a bold geometric burnt-orange and teal wool rug, a brass sputnik chandelier, a curated gallery wall of framed mid-century art prints, a glowing fire inside the fireplace, and a tall fiddle-leaf fig plant. Warm late-afternoon golden sunbeams streaming through the window."
+  },
+  {
+    "id": "31-staging-house-exterior",
+    "number": 31,
+    "round": 2,
+    "kind": "edit",
+    "category": "Room & House Staging",
+    "title": "1980s House \u2192 Pacific Northwest Modern Remodel",
+    "theme": "Architectural curb-appeal exterior renovation concept preserving existing house footprint & roofline",
+    "what_it_tests": "Real-world renovation visualization: replacing siding, windows, landscaping, and lighting while keeping the exact house structure and street angle.",
+    "aspect": "16:9",
+    "thinking": "high",
+    "inputs": [
+      {
+        "label": "Dated 1980s House",
+        "file": "bases/base-house-exterior.jpg"
+      }
+    ],
+    "prompt": "Re-imagine this exact 1980s house exterior with a cohesive Pacific Northwest Modern architectural renovation, keeping the exact roofline, two-story massing, driveway position, and camera perspective unchanged. Replace the beige vinyl siding with vertical charred-cedar Shou Sugi Ban wood cladding accented by warm natural cedar soffits and porch trim, upgrade the windows to larger matte-black modern architectural frames, add a sleek wood-and-glass garage door, replace the bare grass lawn with modern concrete step pavers, basalt gravel beds, native ornamental grasses, cedar planter boxes, and a sculpted Japanese maple tree. Blue-hour twilight sky with warm architectural uplighting and glowing interior windows."
+  },
+  {
+    "id": "32-infographic-llm-token",
+    "number": 32,
+    "round": 2,
+    "kind": "t2i",
+    "category": "Infographics",
+    "title": "How an LLM Predicts the Next Word",
+    "theme": "Editorial explainer poster (Stripe Press / Kurzgesagt clarity) with 5 numbered visual stages & probability bar chart",
+    "what_it_tests": "Information design hierarchy, readable technical labels, coherent visual metaphors for abstract CS concepts, zero garbled captions.",
+    "aspect": "3:4",
+    "thinking": "high",
+    "inputs": [],
+    "prompt": "A crisp, publication-ready modern editorial vertical infographic on warm alabaster paper titled in bold dark navy sans-serif at top: 'HOW AN LLM PREDICTS THE NEXT WORD'. Organized cleanly top-to-bottom into 5 numbered connected steps with subtle coral, teal, and indigo vector illustrations and short legible labels: Step 1 '1. TOKENIZE' showing the sentence 'The cat sat on the' split into colored token chips; Step 2 '2. EMBED' turning tokens into compact numeric vector bars; Step 3 '3. SELF-ATTENTION' showing glowing curved connection arcs linking 'cat' and 'sat' to context; Step 4 '4. PROBABILITIES' showing a clean horizontal bar chart of next-word candidates: 'mat 64%', 'rug 21%', 'floor 9%', 'chair 4%'; Step 5 '5. SAMPLE & REPEAT' appending 'mat' back into the sequence loop. Generous whitespace, razor-sharp typography, zero gibberish text."
+  },
+  {
+    "id": "33-infographic-coffee-ratios",
+    "number": 33,
+    "round": 2,
+    "kind": "t2i",
+    "category": "Infographics",
+    "title": "The Espresso Ratio Cheat-Sheet",
+    "theme": "Clean 8-drink proportional cutaway wall-poster infographic with color-coded ingredient legend",
+    "what_it_tests": "Consistent multi-item grid layout, accurate proportional layer coloring (espresso vs steamed milk vs foam vs water), exact spelling across 8 drinks.",
+    "aspect": "16:9",
+    "thinking": "high",
+    "inputs": [],
+    "prompt": "A clean, modern minimalist caf\u00e9 wall-poster infographic on matte warm-cream paper titled at top: 'THE ESPRESSO RATIO GUIDE'. Arranged in a neat 2-row \u00d7 4-column grid of 8 identical clean cutaway glass cups showing exact proportional colored layers (dark roasted brown = Espresso, warm cream = Steamed Milk, light ivory = Microfoam, pale sky-blue = Hot Water, rich cocoa = Chocolate) with crisp labels underneath each cup: 'ESPRESSO', 'AMERICANO', 'MACCHIATO', 'CORTADO', 'FLAT WHITE', 'CAPPUCCINO', 'LATTE', and 'MOCHA', plus small ratio text beneath each name (e.g. '1:1', '1:2', '1:3'). Clean horizontal color legend bar at the bottom. Ultra-sharp vector graphic design, balanced margins, zero spelling errors."
+  },
+  {
+    "id": "34-infographic-kyoto-map",
+    "number": 34,
+    "round": 2,
+    "kind": "t2i",
+    "category": "Infographics",
+    "title": "Kyoto in 48 Hours \u2014 Illustrated Map",
+    "theme": "Editorial illustrated travel-map infographic with miniature landmarks, winding river, dotted route & legend",
+    "what_it_tests": "Combining charming editorial cartography, miniature isometric landmarks, route continuity, and crisp legible place names.",
+    "aspect": "16:9",
+    "thinking": "high",
+    "inputs": [],
+    "prompt": "A charming, finely detailed editorial illustrated travel map infographic titled in top-left banner: 'KYOTO IN 48 HOURS'. Warm parchment-cream map background showing the winding turquoise Kamo River, stylized pine hills, a crisp dotted crimson walking-and-rail route connecting 6 numbered miniature isometric landmark illustrations with clean legible labels: '1. FUSHIMI INARI' (vermilion torii gates), '2. KIYOMIZU-DERA' (wooden hillside temple), '3. GION' (lantern tea houses), '4. NISHIKI MARKET' (covered food arcade), '5. ARASHIYAMA' (tall green bamboo grove), and '6. KINKAKU-JI' (golden pavilion on pond). Includes a delicate brass-style compass rose and a neat Day 1 / Day 2 legend box in the lower right. Monocle / Cereal magazine editorial map style."
+  },
+  {
+    "id": "35-stopmotion-sprite-grid",
+    "number": 35,
+    "round": 2,
+    "kind": "stopmotion_grid",
+    "category": "Stop-Motion Animation",
+    "title": "9-Frame Claymation Loop (3\u00d73 Sprite Sheet)",
+    "theme": "Single-shot 3\u00d73 stop-motion contact sheet sliced & played live as an animated loop in HTML",
+    "what_it_tests": "Can the model hold identical camera framing, mushroom position, and lighting across 9 sequential claymation cells so it actually plays smoothly when sliced into a loop?",
+    "aspect": "1:1",
+    "thinking": "high",
+    "inputs": [],
+    "prompt": "A strictly aligned 3\u00d73 grid (3 columns, 3 rows, 9 equal square frames filling the entire 1:1 image edge-to-edge with zero outer margins and zero borders between frames) of a handcrafted stop-motion claymation animation sequence. Every single cell uses the EXACT SAME locked macro camera angle, deep midnight-blue mossy forest background, and red-and-white spotted clay mushroom centered at the bottom. Sequence left-to-right, top-to-bottom: Frame 1: chubby handmade green clay frog sits on the mushroom looking up at a glowing yellow firefly hovering top-right; Frame 2: frog crouches low to spring; Frame 3: frog leaps upward toward firefly; Frame 4: frog reaches peak mid-air grabbing the glowing firefly with both hands; Frame 5: frog tucks firefly into mouth mid-air; Frame 6: frog drops back down toward the mushroom; Frame 7: frog lands with a funny squished flat bounce on the mushroom cap; Frame 8: frog rebounds upright; Frame 9: frog sits proudly smiling with its cheeks glowing warm golden yellow. Visible clay fingerprints, miniature diorama lighting."
+  },
+  {
+    "id": "36-stopmotion-chained",
+    "number": 36,
+    "round": 2,
+    "kind": "stopmotion_chain",
+    "category": "Stop-Motion Animation",
+    "title": "30-Frame Moving-Camera Stop-Motion Short",
+    "theme": "Origami crane flies across a sunlit craft workshop, transforms mid-air into a paper monarch butterfly, and lands on a wildflower (30 chained frames)",
+    "what_it_tests": "Long-horizon 30-frame temporal consistency with a continuously tracking camera, multi-step origami metamorphosis, wingbeat continuity, and drift resistance.",
+    "aspect": "4:3",
+    "thinking": null,
+    "inputs": [
+      {
+        "label": "Shared Frame 1",
+        "file": "bases/base-stopmotion-f1.jpg"
+      }
+    ],
+    "prompt": "30-frame chained stop-motion mini-film starting from shared Frame 1 (each frame receives Frame 1 as style anchor + the previous 2 frames for onion-skin motion continuity): Act 1 (F1\u2013F6): Origami crane takes off from wooden craft desk past blue teacup & brass lamp as camera begins tracking right. Act 2 (F7\u2013F12): Glides through sunlit artisan workshop past paintbrushes, bookshelves, potted shelf, and hanging lantern into a golden window sunbeam. Act 3 (F13\u2013F20): Camera orbits as the crane unfurls mid-air and origami-refolds into a marigold-orange & black folded-paper butterfly, flapping off toward a windowsill. Act 4\u20135 (F21\u2013F30): Flaps in sunlit arcs to a ceramic vase of yellow wildflowers, lands softly on a petal, and slowly folds/opens its paper wings in the final hero close-up.",
+    "chain_steps": [
+      "Act 1 Liftoff \u2014 Crane perks up on the wooden desk beside the matte-blue teacup, opening both white paper wings halfway outward; camera begins a tiny subtle push-in and slight lift.",
+      "Act 1 Liftoff \u2014 Crane pushes off the wooden desk, hovering 2 inches above the wood with wings swept downward mid-flap; camera lifts slightly to track it while the blue teacup stays on the right.",
+      "Act 1 Liftoff \u2014 Crane rises higher above the blue teacup, wings raised high at peak upstroke; camera pans gently right and tilts slightly up, revealing the warm base of a brass desk lamp entering on the right.",
+      "Act 1 Liftoff \u2014 Crane banks smoothly rightward over the blue teacup, wings mid-downstroke; camera tracks right with the crane kept near center-left as the blue teacup begins sliding toward the left edge.",
+      "Act 1 Liftoff \u2014 Crane glides forward-right past the glowing brass desk lamp, wings swept low; the blue teacup exits the left edge as a warm cozy artisan workshop opens up in soft bokeh behind.",
+      "Act 2 Workshop Flight \u2014 Crane climbs smoothly past a ceramic jar holding wooden paintbrushes on the desk below; wings lifting upward; camera pans right and gently upward with visible foreground parallax.",
+      "Act 2 Workshop Flight \u2014 Crane flies through a soft diagonal shaft of warm afternoon sunlight in front of softly blurred wooden bookshelves; wings raised high at peak upstroke; camera tracks smoothly rightward alongside the crane.",
+      "Act 2 Workshop Flight \u2014 Crane glides past a small terracotta pot with a trailing green plant sitting on a wooden shelf; wings mid-downstroke; camera smoothly dollies forward-right keeping the crane centered.",
+      "Act 2 Workshop Flight \u2014 Crane dips gracefully as it rounds beneath a warm hanging brass pendant lamp in the upper foreground bokeh; wings swept down; camera continues smooth tracking orbit.",
+      "Act 2 Workshop Flight \u2014 Crane rises into open warm sunlit air near a multi-pane wooden workshop window glowing with golden sunbeams; wings lifting upward; camera begins orbiting gently around its right flank.",
+      "Act 2 Workshop Flight \u2014 Crane banks in a graceful arc right in the center of the golden sunbeam, slowing down to hover mid-air; white origami wings spread wide; camera slows into a gentle orbit around it.",
+      "Act 3 Metamorphosis \u2014 Hovering centered in the warm sunbeam, the white origami crane pauses mid-air as its sharp paper folds begin to loosen and gently unfurl; camera slowly orbits closer.",
+      "Act 3 Metamorphosis \u2014 The crane's long pointed neck and tail fold inward while the white origami paper partially unfolds mid-air like a floating geometric paper blossom; tiny golden dust motes shimmer around it; camera continues slow orbit.",
+      "Act 3 Metamorphosis \u2014 Mid-transformation: the floating unfolded paper creases along new symmetrical butterfly fold lines, taking the unmistakable silhouette of four emerging wings, with a subtle warm amber-gold tint blooming along the paper creases; camera orbits smoothly.",
+      "Act 3 Metamorphosis \u2014 The origami paper refolds crisply into two pairs of pleated butterfly wings (upper and lower wings clearly formed), rich marigold-orange and charcoal-ink monarch wing patterns spreading across the real fibrous paper; camera continues slow orbit.",
+      "Act 3 Metamorphosis \u2014 Transformation complete! A delicate handcrafted origami butterfly with pleated marigold-orange and black-veined folded paper wings, slender folded paper body, and tiny curled paper antennae hovers with wings spread wide in the golden sunbeam; camera pulls back slightly.",
+      "Act 3 Metamorphosis \u2014 The newly formed origami butterfly gives its first strong graceful wingbeat downward (wings angled low), catching buoyant air in the sunbeam; camera resumes smooth rightward tracking.",
+      "Act 3 Metamorphosis \u2014 Butterfly flutters upward and right, both pleated orange-and-black paper wings folded high together at peak upstroke; warm sunlit window panes and wood shelves pan softly behind it.",
+      "Act 3 Metamorphosis \u2014 Butterfly spreads its origami wings wide mid-downstroke, gliding smoothly right toward a sunlit wooden windowsill where a small ceramic vase holding fresh yellow wildflowers enters frame on the right; camera tracks right.",
+      "Act 4 Approach \u2014 Butterfly flutters closer to the sunlit windowsill, wings tilted high on upstroke, warm sunlight glowing translucently through its thin orange-and-black folded paper wings; camera dollies smoothly forward-right.",
+      "Act 4 Approach \u2014 Butterfly dips in a lively bouncy arc with wings spread open downward; the ceramic vase of yellow wildflowers comes into sharper mid-ground focus on the right; camera tracks smoothly.",
+      "Act 4 Approach \u2014 Butterfly rises slightly on an upstroke (wings pressed upward) just inches away from the bright yellow wildflowers bathed in golden window light; camera slows its forward glide.",
+      "Act 4 Approach \u2014 Butterfly spreads its pleated origami wings wide in a gentle braking flutter directly above the tallest yellow wildflower blossom; camera glides into a slow intimate close-up.",
+      "Act 4 Approach \u2014 Butterfly descends delicately with wings angled up in a V-shape just above the golden petals of the tallest yellow wildflower, preparing to land; warm sunbeams glow behind.",
+      "Act 4 Touchdown \u2014 The origami butterfly touches down lightly on top of the yellow wildflower blossom, wings held open wide catching golden backlight through the paper creases; camera settles gently into a serene close-up.",
+      "Act 5 Finale \u2014 Perched calmly on the yellow wildflower on the sunlit windowsill, the origami butterfly slowly folds its orange-and-black paper wings halfway upward; camera executes a whisper-slow push-in.",
+      "Act 5 Finale \u2014 Wings fold neatly almost vertical together above its back, showing crisp handcrafted paper folds backlit by warm afternoon sun; flower stem gently steady; camera settles softly.",
+      "Act 5 Finale \u2014 Butterfly slowly opens its folded paper wings halfway back out in a peaceful breathing rhythm; sunlit craft workshop bokeh glows softly in the background; camera holds steady.",
+      "Act 5 Finale \u2014 Final hero frame: the handcrafted origami monarch butterfly rests peacefully on the yellow wildflower blossom with its luminous marigold-orange and black-inked folded paper wings gracefully open wide in the golden window sunbeam, sparkling dust motes in the warm workshop air."
+    ]
+  },
+  {
+    "id": "37-sketch-to-render",
+    "number": 37,
+    "round": 2,
+    "kind": "edit",
+    "category": "Design & Prototyping",
+    "title": "Rough Napkin Sketch \u2192 Photoreal Industrial Render",
+    "theme": "Translating a loose pen-and-marker concept sketch into a studio-lit real product photograph",
+    "what_it_tests": "Respecting the exact silhouette, tilted geometry, and proportions of a designer's rough sketch while inventing convincing brushed titanium, knurling, and walnut textures.",
+    "aspect": "16:9",
+    "thinking": "high",
+    "inputs": [
+      {
+        "label": "Raw Concept Sketch",
+        "file": "bases/base-napkin-sketch.jpg"
+      }
+    ],
+    "prompt": "Transform this rough industrial design pen sketch into a photorealistic studio product photograph of a real finished coffee grinder, strictly preserving the exact tilted silhouette, cylindrical proportions, collar dial ring, magnetic base catch cup, and 3/4 viewing angle from the sketch. Render the body in bead-blasted titanium grey anodized aluminum, the grind-dial ring in precision knurled matte-black steel with fine white laser-etched tick marks, and the top hopper lid in hand-oiled dark American walnut wood. Resting on a warm pale-grey concrete studio counter with soft directional softbox reflections and crisp grounded shadows."
+  },
+  {
+    "id": "38-character-turnaround",
+    "number": 38,
+    "round": 2,
+    "kind": "t2i",
+    "category": "Design & Prototyping",
+    "title": "Animation Studio Character Turnaround Sheet",
+    "theme": "Production model sheet: aligned Front / Side / Back orthographic views + 4 labeled facial expressions",
+    "what_it_tests": "Multi-view 3D character consistency across 3 orthographic angles plus expressive variations on a single clean studio reference sheet.",
+    "aspect": "16:9",
+    "thinking": "high",
+    "inputs": [],
+    "prompt": "A professional animation & game studio character design turnaround sheet on a clean light-grey drafting grid background titled top-left: 'BOLT-7 \u00b7 COURIER BOT'. On the left two-thirds, three full-body orthographic turnaround views standing side-by-side aligned to thin horizontal height guide lines: 'FRONT', 'SIDE', and 'BACK' views of a charming weathered yellow-enamel retro-futuristic delivery robot with chunky articulated limbs, a backpack cargo pod, tiny antenna, and a dark glass faceplate displaying glowing cyan pixel eyes. On the right third, four neat square close-up head expression panels labeled cleanly below each: 'HAPPY', 'CONFUSED', 'ERROR 404', and 'CHARGING'. Crisp cel-shaded concept art, exact consistent wear marks and proportions across every view."
+  },
+  {
+    "id": "39-camera-orbit-180",
+    "number": 39,
+    "round": 2,
+    "kind": "edit",
+    "category": "Spatial & 3D Consistency",
+    "title": "180\u00b0 Back-Side Camera Orbit of Existing Diorama",
+    "theme": "Novel-view synthesis: orbiting the virtual camera to the opposite side of a 2D reference scene",
+    "what_it_tests": "True 3D world-model reasoning \u2014 imagining the unseen rear of the exact steampunk watchmaker building while keeping materials, 3-story scale, and lighting faithful.",
+    "aspect": "1:1",
+    "thinking": "high",
+    "inputs": [
+      {
+        "label": "Front View (#07 Diorama)",
+        "file": "images/07-steampunk-diorama-nb3.jpg"
+      }
+    ],
+    "prompt": "Render the EXACT SAME floating three-story steampunk watchmaker's diorama from this reference image, but orbit the isometric camera 180 degrees around to show the REAR side of the building. Keep the identical handcrafted clay-and-brass material style, three-story proportions, rooftop brass observatory dome, warm glowing interior LED lighting, and floating presentation on a dark midnight background. Reveal the back exterior architecture: an ornate brass clockwork waterwheel and copper exhaust chimney climbing the back wall, an exterior iron spiral fire-escape staircase connecting the upper floors, and warm glowing rear workshop windows."
+  },
+  {
+    "id": "40-3dprint-exploded",
+    "number": 40,
+    "round": 2,
+    "kind": "t2i",
+    "category": "Design & Prototyping",
+    "title": "3D-Printed Hardware Exploded Assembly Sheet",
+    "theme": "Vertical exploded-view hardware engineering sheet with authentic FDM layer lines & M3 hardware callouts",
+    "what_it_tests": "Mechanical part alignment along vertical projection axes, authentic 3D-printed matte PETG texture, crisp part labels.",
+    "aspect": "16:9",
+    "thinking": "high",
+    "inputs": [],
+    "prompt": "A razor-sharp studio technical exploded-view assembly diagram of a custom 3D-printed 6-key USB-C desktop macro pad floating along clean vertical dotted alignment axes against a soft cool-grey studio background. Stacked neatly from top to bottom with crisp horizontal leader lines and legible labels on the right: '1. SCULPTED PBT KEYCAPS', '2. TACTILE MECHANICAL SWITCHES', '3. MATTE-CHARCOAL 3D-PRINTED TOP SHELL' (showing subtle realistic FDM print layer texture), '4. CUSTOM BLACK PCB & KNURLED ROTARY ENCODER', '5. M3 BRASS HEAT-SET INSERTS & SCREWS', and '6. WEIGHTED BOTTOM BASE'. Clean Dieter Rams / Teenage Engineering technical manual aesthetic, precise engineering perspective."
+  },
+  {
+    "id": "41-photo-restoration",
+    "number": 41,
+    "round": 2,
+    "kind": "edit",
+    "category": "Image Editing",
+    "title": "1920s Damaged Photo Restoration & Colorization",
+    "theme": "Removing severe creases, scratches, and water stains while realistically colorizing a historic portrait",
+    "what_it_tests": "Fine artifact repair + historically plausible natural colorization without turning the faces waxy or changing identities/signage.",
+    "aspect": "3:4",
+    "thinking": "high",
+    "inputs": [
+      {
+        "label": "Damaged 1924 Print",
+        "file": "bases/base-damaged-photo.jpg"
+      }
+    ],
+    "prompt": "Professionally restore and naturally colorize this damaged 1924 photograph. Completely repair every diagonal fold crease, scratch, tear, dust speck, and yellowed water stain, and restore sharp crisp natural contrast and fine photographic detail. Apply authentic, restrained 1920s natural colorization (warm weathered red brick storefront, painted forest-green wooden window trim, natural skin tones, crisp off-white cotton baker aprons, period wool clothing). Keep the couple's exact faces, expressions, poses, and the 'MILLER & SONS BAKERY' wooden sign 100% faithful to the original photograph."
+  },
+  {
+    "id": "42-style-transfer-ukiyoe",
+    "number": 42,
+    "round": 2,
+    "kind": "edit",
+    "category": "Style Transfer",
+    "title": "Composition-Locked Photo \u2192 Ukiyo-e Woodblock Print",
+    "theme": "Translating a macro photograph into authentic Edo-period Japanese woodblock art while locking every element's layout",
+    "what_it_tests": "Deep artistic style translation (carved woodblock outlines, bokashi ink gradients, washi paper grain) without losing the exact placement of bowl, egg, pork, scallions, and steam.",
+    "aspect": "4:3",
+    "thinking": "medium",
+    "inputs": [
+      {
+        "label": "Source (#06 Ramen)",
+        "file": "images/06-tonkotsu-ramen-nb3.jpg"
+      }
+    ],
+    "prompt": "Transform this exact macro tonkotsu ramen photograph into an authentic Edo-period Japanese Ukiyo-e polychrome woodblock print in the style of Hokusai and Hiroshige. Strictly preserve the exact camera angle and placement of the ceramic bowl, halved soft-boiled egg, seared chashu slices, green scallions, noodles, and rising steam curves from the photo, but render 100% of the image as hand-carved woodblock ink art: crisp sumi-ink keyblock outlines, flat mineral-pigment color blocks in indigo, vermilion, ochre, and sage green, subtle bokashi ink shading gradients, visible fibrous mulberry washi paper texture, and a small traditional red hanko artist seal stamp in the lower-left corner."
+  }
+]
